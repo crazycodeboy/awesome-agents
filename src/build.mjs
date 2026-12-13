@@ -1,243 +1,241 @@
+import {issues,faq,features} from './reading.mjs'
+import {issueStrip} from './cover.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {fileURLToPath} from 'node:url'
-import {makeText, skillFile} from './format.mjs'
+import {makeText} from './format.mjs'
+import {csvRows} from './check.mjs'
 
-process.chdir(fileURLToPath(new URL('../',import.meta.url)))
-const read = p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n')
-const write = (p,s)=>fs.writeFileSync(p,s.trimEnd()+'\n')
+process.chdir(fileURLToPath(new URL('..', import.meta.url)))
+const read = p => fs.readFileSync(p, 'utf8').replaceAll('\r\n','\n')
+const write = (file,s) => fs.writeFileSync(file, s.trimEnd()+'\n')
 const book = JSON.parse(read('catalog.json'))
-const {key,cards,resources} = book
-const slug = 'awesome-' + key
-const home = 'https://github.com/crazycodeboy/'
-const repo = home + slug
-const asset = repo + '/releases/latest/download/' + slug + '.html'
-const title = {ai:'Awesome AI',skill:'Awesome Skill',agent:'Awesome Agent'}[key]
-const skill = key === 'skill'
-const agent = key === 'agent'
-const resource = id => resources.find(r => r.id === id)
-const number = i => String(i+1).padStart(2,'0')
-const filename = en => en ? 'README.en.md' : 'README.md'
-const guide = en => en ? 'examples.en.md' : 'examples.md'
-const inline = (label, href) => '[' + label + '](' + href + ')'
-function wrap(s) {
-  const output = []
-  for (const paragraph of s.split('\n')) {
-    let line = ''
-    const parts = paragraph.match(/[^。！？]+[。！？]?/gu) || ['']
-    for (const part of parts) {
-      const units = /[\u4e00-\u9fff]/u.test(part) ? part.split(/(?<=[，。；、！？])/u) : part.split(/(?<=\s)/u)
-      for (const unit of units) {
-        const width = Array.from(line + unit).reduce((n,c)=>n+(c.codePointAt(0)>255 ? 2 : 1),0)
-        if (line && width>72) {
-          output.push(line.trimEnd())
-          line = ''
-        }
-        line += unit
-      }
+const agents = book.resources
+const tasks = book.order.map(id => book.cards.find(c => c.id === id))
+const groups = {
+  mainland: ['国内入口','Mainland China'],
+  web: ['日常工作与研究','Work and research'],
+  cli: ['终端助手','Terminal assistants'],
+  host: ['可自行部署','Self-hosted']
+}
+const ids = [...agents,...book.builders,...book.cards].map(c=>c.id)
+assert.equal(new Set(ids).size, ids.length)
+assert.deepEqual([...book.order].sort(),book.cards.map(c=>c.id).sort())
+const agent = id => agents.find(r=>r.id===id)
+for(const id of ids) assert.match(id,/^[a-z0-9-]+$/)
+for(const item of [...agents,...book.builders]) {
+  for(const u of [item.url,item.extra,item.terms].filter(Boolean)) assert.equal(new URL(u).protocol,'https:')
+}
+for(const r of agents) {
+  assert(Object.hasOwn(groups, r.group) && r.terms)
+  assert(r.linkOnly||tasks.some(c=>c.links.includes(r.id)),r.id)
+}
+for(const c of tasks) {
+  assert(c.links.length>=2 && c.links.every(agent), c.id)
+  for (const k of ['job','inputs','steps','accept','stop','instruction','check','example','mistake']) {
+    assert(c[k].length===2 && c[k].every(s=>s.trim() && !s.includes('~~~')),c.id+' '+k)
+  }
+}
+const author='https://github.com/crazycodeboy'
+const repo=author+'/awesome-agent'
+const download=repo+'/releases/latest/download/'
+const offline=download+'awesome-agent.html'
+const zip=download+'awesome-agent-kits.zip'
+const a=(label,url)=>'['+label+']('+url+')'
+const tag=(label,url)=>'<a href="'+url+'">'+label+'</a>'
+const icon=id=>'<img src="assets/icons/'+id+'.svg" width="26" height="26" alt="">'
+const h=(id,label)=>'## '+icon(id)+' '+label
+const center=content=>'<p align="center">'+content+'</p>'
+const badge=(file,name,url)=>tag('<img src="assets/icons/'+file+'.svg" alt="'+name+'">',url)
+const anchor=id=>'<a id="'+id+'"></a>'
+const table=(header,rows)=>[header,header.map(()=>'---'),...rows].map(xs=>'| '+xs.join(' | ')+' |').join('\n')
+const more=(title,s)=>'<details>\n<summary><strong>'+title+'</strong></summary>\n\n'+s+'\n\n</details>'
+function block(s) {
+  const lines=[]
+  for(const para of s.split('\n')){
+    let line=''
+    // Break at Chinese punctuation or English spaces. Keep paths and names intact.
+    const chunks=/[\u4e00-\u9fff]/u.test(para) ? para.match(/[^，。！？、；]+[，。！？、；]*/gu) : para.match(/\S+\s*/gu)
+    for(const unit of chunks||[]){
+      const width=Array.from(line+unit).reduce((n,ch)=>n+(ch.codePointAt(0)>255?2:1),0)
+      if (line && width>54){lines.push(line.trimEnd());line=''}
+      line+=unit
     }
-    output.push(line.trimEnd())
+    lines.push(line.trimEnd())
   }
-  return output.join('\n')
+  return '~~~text\n'+lines.join('\n')+'\n~~~'
+}
+fs.mkdirSync('weekly',{recursive:true})
+const out = (name,parts)=>write(name,parts.filter(Boolean).join('\n\n'))
+for(const l of [0,1]) {
+  const t=(zh,en)=>l?en:zh
+  const md=(base,lang=l)=>base+(lang?'.en':'')+'.md'
+  const index=md('README'), guide=md('examples'), catalog=md('agents'), test=md('comparison')
+  const start=a(t('首页','Home'),index)
+  const switchTo=file=>a(t('English','简体中文'),md(file,1-l))
+  const display=r=>l&&r.nameEn?r.nameEn:r.name
+  const ref=id=>a(display(agent(id)),catalog+'#'+id)
+  const task=c=>a(c.job[l],guide+'#'+c.id)
+  const howTo=a(t('案例包说明','Kit guide'),'kits/README.md'+t('','#english'))
+  const take=a(t('下载三个任务包','Get all three kits'),zip)
+  const launch=a(t('离线手册','Offline guide'),offline)
+  const current=issues[0],lead=current.lead
+  const updates=md('updates'), tips=md('answers')
+  const question=repo+'/issues/new?template=question.md'
+  const issueFile=i=>md('weekly/'+i.number)
+  const issue=issueFile(current)
+  const src=x=>x.sources.map(u=>a(u[l],u[2])).join(' · ')
+  const day=date=>l?new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date)):date.slice(5).replace('-','/')
+  const stamp=x=>x.date+' · '+x.kind[l]
+  const byId=id=>features.find(x=>x.id===id)
+  const tip=id=>a(byId(id).title[l],tips+'#'+id)
+  const dots=' · '
+  const nav=[start,a(t('本期','This issue'),issue),a(t('找 Agent','Agents'),catalog),a(t('动态','Updates'),updates),a(t('入门与答疑','Q&A'),tips)]
+  const thumb=i=>'!['+i.lead.title[l]+'](assets/issue-'+i.number+t('','.en')+'.svg)'
+  const qLink=a(t('把你的问题写在这里','Ask a question'),question)
+  const art=x=>x.agents.map(ref).join(dots)
+  const related=x=>[art(x),x.task&&task(tasks.find(c=>c.id===x.task))].filter(Boolean).join(dots)
+  const language=tag(t('English','简体中文'),md('README',1-l))
+  const head=[
+    '<h1 align="center"><img src="assets/cover.webp" width="100%" alt="Awesome Agent · '+book.file[l]+'"></h1>',
+    center([badge('awesome','Awesome','https://awesome.re'),badge('download','Offline HTML',offline),
+      badge('author','Follow crazycodeboy on GitHub',author)].join(' &nbsp; ')),
+    center('<strong>'+t('发现值得用的 AI 智能体','Discover AI agents worth trying')+'</strong>　'+language),
+    center([tag(t('周刊','Weekly'),issue),tag(t('找 Agent','Agents'),'#agents'),tag(t('新功能','News'),updates),tag(t('用法','Tips'),'#tasks'),tag(t('问答','Q&A'),tips)].join(' · ')),
+    a(thumb(current),issue),
+    current.deck[l],
+    '**'+a(t('第 '+current.number+' 期 · ','#'+current.number+' · ')+lead.cta[l],issue)+'**'+dots+a(lead.tryLink[l],issue+'#dry-run')+dots+a(t('目录','Archive'),md('weekly/README')),
+    h('sparkles',t('本周还有这几件事','Also this week')),
+    current.news.map(x=>'- **'+day(x.date)+'**　'+a(x.title[l],updates+'#'+x.id)).join('\n'),
+    anchor('agents'),h('rocket',t('发现 Agent','Find an agent')),
+    t('**下周要交一份 PPT，我会先试一页。** 还在想讲什么，先用 Kimi 理提纲。图表得留给同事改，先让灵犀做最复杂的那页，导出来改个数字，看图能不能跟着变。','**I’d try one slide before making the whole deck.** For a rough outline, I’d start in Kimi. If a teammate needs to edit the charts, I’d export the hardest slide from WPS Lingxi and see if the chart updates when they change a number.')+' '+a(t('看这两款怎么选','How I’d choose'),tips+'#slides'),
+    t('点产品名，查用法、费用和地区限制。','Open a name for first steps, pricing and regional limits.'),
+    table([t('手头的事','What you have'),t('可以先看','Where to start')],book.discover.map(row=>[row.label[l],row.ids.map(ref).join(dots)])),
+    '**'+a(t('浏览全部 '+agents.length+' 个条目','Browse all '+agents.length+' listings'),catalog)+'**'+dots+a(t('搭建工具与开发参考','Builder resources'),catalog+'#build'),
+    h('bullseye',t('选型答疑和入门','Questions worth asking')),
+    [tip('slides'),tip('research-pick'),tip('three-parts'),tip('memory'),tip('delivered')].map(x=>'- '+x).join('\n'),
+    qLink+t('。说说手头有什么、想交出什么、卡在哪一步。','. Tell me what you have, what you need and where you got stuck.'),
+    ['tasks','group-trip','group-inbox','group-brief','group-course'].map(anchor).join('\n'),h('open_book',t('使用手记','Field notes')),
+    current.diaryTitle[l],
+    current.diaryTeaser[l],
+    a(t('看五份原始回答和测试条件','Five runs and their setup'),test)+dots+a(t('复制同一份模拟材料','Try the fictional notices'),'kits/weekly/paste'+t('','.en')+'.txt'),
+    more(t('展开 8 种日常用法，前 3 项有练习文件','Eight everyday workflows, three with practice files'),table([t('想试的事','Try this'),t('会得到什么','What to expect')],tasks.map(c=>[task(c),c.result[l]]))),
+    '**'+a(t('看所有用法','Browse workflows'),guide)+'**'+dots+take+dots+howTo,
+    anchor('offline'),h('star',t('把这一期带走','Take this issue with you')),
+    '**'+launch+'**'+t('　保存 HTML，浏览器打开就能读本期、筛选助手、复制练习，还能核对周报表格。查原文或使用在线助手时再联网。','　Open the file and select English at the top. Read this issue, filter agents, copy exercises and check the digest CSV offline. External links require internet access.'),
+    a('!['+book.file[l]+'](assets/preview-'+t('zh','en')+'.png)',offline),
+    t('点 Star 收藏这份目录。想收到新版本通知，在 Watch 里选 Custom → Releases。','Star the directory for your next search. Choose Watch → Custom → Releases for release notifications.'),
+    a('@crazycodeboy',author)+dots+a(t('推荐一个 Agent','Suggest an agent'),repo+'/issues/new/choose')+dots+
+      a(t('找 AI 工具','AI tools'),author+'/awesome-ai'+t('','/blob/main/README.en.md'))+dots+a(t('找现成技能','Reusable skills'),author+'/awesome-skill'+t('','/blob/main/README.en.md')),
+    more(t('关于取舍和实测','How I choose and test'),t('我会优先写那些足以改变一次选择、一个设置或一笔订阅的变化。产品资料来自官方说明。关机安排没有做实机验证。动手记录只覆盖两款终端工具和一组中文模拟公告。国际版 Coze 只列出入口，方便跟国内版区分。','I prioritize changes that affect a choice, a setting or a subscription. The scheduling guide uses official documentation. I didn’t run a shutdown test. Hands-on evidence covers two terminal clients and one set of fictional Chinese notices. Coze Global is included only to distinguish the sites.')),
+    book.reviewed+' · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · ['+t('图标来源','Credits')+'](assets/icons/NOTICE.md)'
+  ]
+  out(index,head)
+  const archive=['# '+t('周刊目录','Weekly archive'),a(t('首页','Home'),'../'+index)+dots+switchTo('README')]
+  const logbook=['# '+t('新功能与产品变动','Product changes and new features'),[start,switchTo('updates'),...nav.slice(1,3),nav.at(-1)].join(dots),
+    t('按公告或生效日期倒序。灰度功能分批开放，没看到入口时先查版本。以下依据官方资料，建议是我的判断。','Newest announcements or effective dates first. Staged releases may reach you later. Facts come from provider notes. The recommendations are my own.')]
+  for(const entry of issues){
+    const main=entry.lead, experience=entry.field
+    write('assets/issue-'+entry.number+t('','.en')+'.svg',issueStrip(entry,l))
+    const range=entry.start+' — '+entry.end
+    archive.push('**'+a('#'+entry.number+'　'+main.title[l],md(entry.number))+'**　'+range,
+      entry.news.map(z=>z.short[l]).join(dots))
+    const issueHome=a(t('首页','Home'),'../'+index)
+    const sample=main.sample&&main.filename+t('','.en')+'.csv'
+    if(sample)write('weekly/'+sample,main.sample[l])
+    const packet=['# '+main.title[l],[issueHome,switchTo(entry.number),a(t('周刊目录','Archive'),index),'#'+entry.number,range].join(dots),
+      main.intro[l],main.rows&&table(main.rows[0].map(z=>z[l]),main.rows.slice(1).map(row=>row.map(z=>z[l]))),
+      main.evidence[l]+' '+src(main),anchor('dry-run'),'## '+main.practiceTitle[l],
+      main.take[l],sample&&a(main.practiceLink[l],sample)+t('　在 GitHub 文件页点 Download raw file，或在离线手册里点“保存样表 CSV”。','　On GitHub choose Download raw file, or use Save sample CSV in the offline guide.'),'> '+main.exercise[l],
+      main.practiceNote[l]+(main.related?' '+a(byId(main.related).short[l],'../'+tips+'#'+main.related):''),
+      '## '+t('这一周，哪些变化值得你动手？','What’s worth changing this week?')]
+    logbook.push('## '+a('#'+entry.number,issueFile(entry))+'　'+range,entry.news.map(x=>'- '+a(x.title[l],'#'+x.id)).join('\n'))
+    for(const x of entry.news){
+      logbook.push(anchor(x.id),'### '+x.title[l],'**'+stamp(x)+'**',x.fact[l],x.timing?.[l],x.take[l],src(x)+dots+art(x))
+      packet.push('### '+a(x.title[l],'../'+updates+'#'+x.id),stamp(x),x.fact[l],x.timing?.[l],x.take[l],src(x))
+    }
+    packet.push('## '+experience.title[l],experience.fact[l],experience.take[l],
+      a(t('五份原始记录','Five recorded responses'),'../'+test)+dots+a(t('自己试一遍','Run the exercise'),'../'+guide+'#brief'),
+      '---',[issueHome,a(t('发现 Agent','Agents'),'../'+catalog),a(t('问一个选型问题','Ask a question'),question)].join(dots))
+    out(issueFile(entry),packet)
+  }
+  out(md('weekly/README'),archive)
+  out(updates,[...logbook,nav.join(dots)])
+  const answers=['# '+t('选型答疑与入门','Choosing an agent and learning the basics'),[...nav.slice(0,-1),switchTo('answers')].join(dots),
+    t('这些问题由我选，建议也带着我的偏好。想对照自己用的版本，每篇末尾都有官方说明。','I picked these questions and explain how I’d decide. Each answer links to the documentation so you can check your own setup.'),
+    faq.map(x=>'- '+a(x.title[l],'#'+x.id)).join('\n')]
+  for(const x of faq)answers.push(anchor(x.id),'## '+x.title[l],x.fact[l],x.take[l],related(x),src(x))
+  out(tips,[...answers,'---',qLink+dots+start])
+  const directory=['# '+t('发现 Agent','Discover agents'),start+' · '+switchTo('agents')+' · '+a(t('同题实测','Field test'),test)+dots+a(t('新功能','Updates'),updates),
+    Object.entries(groups).map(([id,names])=>a(names[l],'#section-'+id)).join(dots),
+    t('资料核对日期 ','Checked ')+book.reviewed+t('。前两组无需先搭建工作流。国际版 Coze 仅列入口。地区标注以服务商页面为准，中文界面不能证明当地可用。费用描述只说明门槛，具体数额查看账号内的权益。','. The first two groups need no workflow builder. Coze Global is a site reference only. A translated interface does not establish regional availability. Check provider policies and your account for current limits and pricing.')]
+  for (const [group,names] of Object.entries(groups)) {
+    directory.push(anchor('section-'+group),'## '+names[l],agents.filter(r=>r.group===group).map(r=>a(display(r),'#'+r.id)).join(dots))
+    for(const r of agents.filter(x=>x.group===group)){
+      const src=[a(t('官方入口','Official page'),r.url)]
+      if(r.url!==r.terms) src.push(a(t('使用条件','Access'),r.terms))
+      if(r.extra)src.push(a(r.id==='kimi'?t('演示教程','Slides guide'):t('支持地区','Regions'),r.extra))
+      directory.push(anchor(r.id),'### '+display(r),
+        '**'+r.use[l]+'** '+r.start[l],
+        r.cost[l]+' '+r.region[l]+t('。','.'),
+        src.join(' · ')+' · '+(group==='cli'?a(t('准备练习目录','Set up the folder'),'kits/README.md#files'+t('','-en'))+' · '+a(t('终端对照','Terminal test'),test):r.id==='coze'?t('仅核对入口','Link only'):t('文档核对','Documentation only')),
+        features.filter(x=>x.agents.includes(r.id)).map(x=>a(x.short[l],x.date?updates+'#'+x.id:x===lead?issue:x===current.field?test:tips+'#'+x.id)).join(dots),
+        tasks.filter(c=>c.links.includes(r.id)).map(task).join(dots))
+    }
+  }
+  directory.push(anchor('build'),'## '+t('进阶 · 搭建工作流','Advanced · Build a workflow'),
+    t('先做完一次，再考虑长期维护。以下是平台或开发参考，不计入助手数量。','Try a one-off run before committing to maintenance. These platforms and references are separate from the agent count.'),
+    ...book.builders.map(r=>'- '+a(r.name,r.url)+'　'+r.use[l]),start)
+  out(catalog,directory)
+  const pages=['# '+t('8 个 Agent 工作流','Eight agent workflows'),start+' · '+switchTo('examples')+' · '+take+' · '+howTo,
+    t('有任务包时，先用包内材料。处理自己的任务时只提供必要的脱敏副本。下方是用法建议，哪些做过实测请看各项标注。','Start with the kit where available. Use sanitized copies for your own task. Each workflow identifies the available evidence.'),
+    tasks.map(c=>'- '+a(c.job[l],'#'+c.id)).join('\n')]
+  for(const [indexInGuide,c] of tasks.entries()){
+    const original=indexInGuide+1
+    pages.push(anchor(c.id),'## '+String(original).padStart(2,'0')+' · '+c.job[l],c.links.map(ref).join(' · '),
+      '**'+c.result[l]+'**　'+c.proof[l], c.kit?a(t('打开任务包','Open kit'),'kits/'+c.kit+'/')+' · '+a(t('参考成品','Reference output'),'kits/'+c.kit+'/expected'+(l&&c.kit!=='photos'?'.en':'')+'.csv')+' · '+a(t('专用指令','Kit instructions'),'kits/'+c.kit+'/prompt'+t('','.en')+'.txt')+(c.id==='brief'?' · '+a(t('对照结果','Read the test'),test):''):'',
+      '**'+t('准备','Prepare')+'**　'+c.inputs[l],
+      '**'+t('换成自己的任务','Adapt to your data')+'**',block(makeText(c,l)),
+      more(t('只想练习？展开虚构样例','Practice with fictional input'),block(makeText(c,l,'practice'))+'\n\n**'+t('核对要点','Check')+'**　'+c.check[l]+'\n\n**'+t('易错点','Pitfall')+'**　'+c.mistake[l]),
+      a(t('返回任务表','Back to tasks'),index+'#tasks'))
+  }
+  out(guide,pages)
 }
 
-
-const fence = s => ['```text',wrap(s),'```'].join('\n')
-const demo = (c,l) => makeText(c,l) + '\n\n' + (l?'Material':'材料') + '\n' + c.example[l]
-const safeID = /^[a-z0-9]+(-[a-z0-9]+)*$/
-for (const group of [cards,resources]) {
-  assert.equal(new Set(group.map(x=>x.id)).size, group.length, 'Repeated ID')
-  group.forEach(x=>assert.match(x.id,safeID))
-}
-for (const r of resources) {
-  assert.equal(new URL(r.url).protocol,'https:')
-  assert(cards.some(c=>c.links.includes(r.id)), 'Unreferenced '+r.id)
-}
-for (const c of cards) {
-  assert(c.links.length>=2 && c.links.every(resource),c.id)
-  for (const v of [c.title,c.category,c.instruction,c.example,c.check,c.mistake,...(agent?[c.stop]:[]),...(skill?[c.description]:[])]) {
-    assert.equal(v.length,2)
-    assert(v.every(x=>x && x.trim().length && !x.includes('```')))
-  }
-  if (skill) {
-    assert(c.id.length <= 64 && c.description.join(' ').length <= 1024)
-    fs.mkdirSync('skills/'+c.id,{recursive:true})
-    write('skills/'+c.id+'/SKILL.md', skillFile(c))
-  }
-}
 fs.mkdirSync('dist',{recursive:true})
-const html = read('src/app.html')
-  .replace('@@BOOK@@',()=>JSON.stringify(book).replaceAll('<','\\u003c'))
-  .replace('@@FORMAT@@',()=>read('src/format.mjs').split('// Module exports')[0])
-assert(!/@@[A-Z]+@@/.test(html))
-write('dist/'+slug+'.html',html)
-
-const edition = {
-  symbol: "rocket",
-  demo: "trip",
-  lead: ["让智能体跑腿，先说好在哪停。","Delegate the legwork. Decide where the agent must stop."],
-  browse: ["按场景选任务单","Choose a brief"],
-  summary: (n,r) => [n+' 份可复制的任务单，'+r+' 个产品与平台。每份都写清能看什么、交什么、在哪一步停。',n+' briefs and '+r+' tools. Each brief sets sources, a deliverable and a stopping point.'],
-  title: ["每晚便宜 40 元，住两晚反而更贵？","Can the cheaper room cost more for two nights?"],
-  invite: ["如果智能体只按每晚房价排序，它可能替你选错。试试这笔账。","A nightly rate can hide the real cost. Give an agent this comparison."],
-  trial: ["住两晚，以下均含税。\n甲每晚 380 元，\n另收清洁费 100 元一次。\n乙每晚 420 元，无加收。\n只比较总价，不预订。","Two nights. Tax included.\nA costs ¥380 per night,\nplus ¥100 cleaning once.\nB costs ¥420 a night.\nNo extra fees for B.\nCompare. Do not book."],
-  reveal: ["算清总价，再看智能体应该停在哪一步","Reveal the totals and the stopping point"],
-  result: ["**乙便宜 20 元。** 甲是 380 × 2 + 100 = 860 元。乙是 420 × 2 = 840 元。\n\n**到此停下。** 取消条款未知。把价格和待核实项交给你，不联系房东、锁房或付款。","**B saves ¥20.** A is 380 × 2 + 100 = ¥860. B is 420 × 2 = ¥840.\n\n**Stop here.** Cancellation terms are missing. Return the comparison and the open question. Do not contact a host, reserve or pay."],
-  full: ["复制完整的住宿比较任务单","Get the full comparison brief"],
-  tip: ["先用虚构资料演练。文字约定无法代替权限控制，请在实际产品中单独设置读写权限。","Rehearse with fictional data. Written instructions cannot enforce permissions. Set real limits in your tool."],
-  keep: ["点 Star 收藏这些任务单，下次委托智能体前检查它能看到什么、必须在哪一步停。","Star the briefs to review scope and limits before delegating your next task."]
-}
-const library = [
-  {
-    "name": [
-      "直接使用的助手",
-      "Ready-to-use assistants"
-    ],
-    "refs": [
-      "research",
-      "gemini",
-      "manus",
-      "claude",
-      "notion",
-      "coze"
-    ]
-  },
-  {
-    "name": [
-      "搭建团队流程",
-      "Team workflow builders"
-    ],
-    "refs": [
-      "zapier",
-      "make",
-      "studio",
-      "salesforce"
-    ]
-  },
-  {
-    "name": [
-      "部署项目与开发参考",
-      "Deployable projects and developer references"
-    ],
-    "refs": [
-      "dify",
-      "flowise",
-      "n8n",
-      "cozestudio",
-      "langgraph"
-    ]
-  }
-]
-
-const profile = home.slice(0, -1)
-const collection = {
-  ai: ['选 AI 工具','Choose AI tools'],
-  skill: ['复用技能','Reuse skills'],
-  agent: ['委托智能体','Delegate tasks']
-}
-const sectionIcon = name => '<img src="assets/icons/'+name+'.svg" width="26" height="26" alt="">'
-const htmlLink = (name, href) => '<a href="'+href+'">'+name+'</a>'
-const badge = (name, alt, href) => htmlLink('<img src="assets/icons/'+name+'.svg" alt="'+alt+'">',href)
-const centered = s => '<p align="center">'+s+'</p>'
-const pane = (label, body) => ['<details>','<summary><strong>'+label+'</strong></summary>','',body,'','</details>'].join('\n')
-const anchor = name => '<a id="'+name+'"></a>'
-const table = (cols, rows) => [cols,cols.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n')
-
-for (const l of [0,1]) {
-  const t = (zh,en) => l ? en : zh
-  const get = inline(t('下载离线版','Download offline')+' · HTML',asset)
-  const packURL = repo+'/releases/latest/download/everyday-skills.zip'
-  const pack = inline(t('下载技能包','Download skills')+' · ZIP',packURL)
-  const guideURL = guide(l)
-  const linkedTask = c => inline(c.title[l],guideURL+'#'+c.id)
-  const fileLink = c => inline('SKILL.md','skills/'+c.id+'/SKILL.md')
-  const link = r => inline(r.name,r.url)
-  const other = Object.entries(collection).filter(([id])=>id!==key).map(([id,label])=>inline(label[l],home+'awesome-'+id+(l?'/blob/main/README.en.md':'')))
-  const demoCard = cards.find(c=>c.id===edition.demo)
-  assert(demoCard,'Missing featured example')
-  const shortcut = inline(edition.full[l],guideURL+'#'+demoCard.id)
-  const jump = [
-    htmlLink('<strong>'+t(skill?'选技能':agent?'选任务':'选工具',skill?'Skills':agent?'Briefs':'Tools')+'</strong>','#tasks'),
-    htmlLink(skill?t('技能包','Skill pack'):t('离线版','Offline'),skill?packURL:asset),
-    htmlLink(t(cards.length+' 个示例',cards.length+' examples'),guideURL),
-    htmlLink(t('English','简体中文'),filename(1-l))
-  ]
-  const readme = [
-    '<h1 align="center"><img src="assets/cover.webp" width="100%" alt="'+title+' · '+book.file[l]+'"></h1>',
-    centered([badge('awesome','Awesome','https://awesome.re'),
-        badge('download',skill?'Skill pack · ZIP':'Offline · HTML',skill?packURL:asset),
-        badge('author','Follow crazycodeboy on GitHub',profile)].join(' &nbsp; ')),
-    centered('<strong>'+edition.lead[l]+'</strong>'),
-    centered(jump.join(' &nbsp;·&nbsp; ')),
-    '## '+sectionIcon('bullseye')+' '+edition.title[l],
-    edition.invite[l],
-    fence(edition.trial[l]),
-    pane(edition.reveal[l],edition.result[l]+'\n\n'+shortcut+(skill?' · '+fileLink(demoCard):'')),
-    anchor('tasks'),
-    '## '+sectionIcon(edition.symbol)+' '+edition.browse[l],
-    edition.summary(cards.length,resources.length)[l]
-  ]
-  const groups = [...new Set(cards.map(c=>c.category[l]))]
-  const topicID = category => 'group-'+cards.find(c=>c.category[l]===category).id
-  readme.push(groups.map(group=>inline(group,'#'+topicID(group))).join(' · ')+' · '+inline(t('离线版','Offline edition'),'#offline'))
-  if(agent) readme.push('> '+edition.tip[l])
-  for (const group of groups) {
-    const entries=cards.filter(c=>c.category[l]===group)
-    readme.push(anchor(topicID(group))+'\n\n### '+group)
-    if(skill) {
-      readme.push(table([t('点开试用','Try it'),t('你会得到什么','What you get')],
-        entries.map(c=>[linkedTask(c)+' · '+fileLink(c),edition.outcomes[c.id]?.[l] || c.description[l]])))
-    } else if(agent) {
-      readme.push(table([t('点开任务单','Open a brief'),t('交付到哪一步','Stopping point')],
-        entries.map(c=>[linkedTask(c),c.stop[l]])))
-    } else {
-      for(const c of entries) {
-        const choices=c.links.map(id=>resource(id)).map(r=>'- '+link(r)+'　'+r.use[l])
-        readme.push('**'+linkedTask(c)+'**\n\n'+choices.join('\n'))
-      }
+const bundle={}
+for(const c of tasks.filter(c=>c.kit)){
+  const folder='kits/'+c.kit+'/'
+  const isWeekly=c.kit==='weekly'
+  bundle[c.id]=[0,1].map(l=>{
+    const suffix=l?'.en':''
+    let prompt=read(folder+(isWeekly?'paste':'prompt')+suffix+'.txt')
+    if(c.kit==='photos') {
+      const marker=l?' Return a preview':'只出预览'
+      assert(prompt.includes(marker),'Update the photo input introduction')
+      prompt=(l?'Read both camera inventories below.':'读取下方两张清单，保留每一条原路径。')+prompt.slice(prompt.indexOf(marker))+
+        '\n\n'+['a','b'].map(k=>read(folder+'input/camera-'+k+'.csv')).join('\n')
     }
-  }
-  if(skill || agent) {
-    readme.push('## '+sectionIcon('open_book')+' '+(skill?t('外部技能精选','Selected external skills'):t('选产品，还是自己搭？','Ready to use or build your own?')),
-      skill?t('下列技能链接固定到核对过的版本，不在下载包内。使用前先看依赖、脚本、账号权限和许可。','Links point to reviewed revisions. External skills are excluded from the ZIP. Inspect dependencies, scripts, permissions and licenses before use.'):
-      t('偶尔用一次，先看现成助手。团队需要反复执行的流程，再比较搭建工具和部署要求。','For a one-off task, start with an assistant. Compare builders and deployment needs for repeated team workflows.'))
-    for(const group of library) {
-      const rows=group.refs.map(id=>{const r=resource(id); return [link(r),r.use[l]]})
-      readme.push(pane(group.name[l]+' · '+rows.length,table([t('入口','Source'),t('适用情况与注意事项','When to use it')],rows)))
+    const answer=read(folder+'expected'+(c.kit==='photos'?'':suffix)+'.csv')
+    const result={prompt,answer}
+    if(c.kit==='courses'){
+      const [, ...rows]=csvRows(answer)
+      result.courses=rows.map(([name,,,time,decision,,url,reason])=>{
+        assert.equal(new URL(url).protocol,'https:')
+        assert(reason && time && decision && prompt.split('\n').includes(url))
+        return {name:name.replace('Google Introduction to Generative AI','Google Intro').replace(' (Coursera)',''),time,decision,url,reason}
+      })
     }
-    assert.deepEqual(library.flatMap(g=>g.refs).sort(),resources.map(r=>r.id).sort())
-  }
-  readme.push(
-    anchor('offline'),
-    '## '+sectionIcon('sparkles')+' '+book.file[l],
-    get+(skill?' · '+pack:''),
-    t('保存 HTML 后用浏览器打开，即可搜索、填入示例、切换语言、复制指令。页面在本地组合文字，不调用模型。打开外部链接需要联网。向助手粘贴内容前，请先移除隐私信息。',
-      'Save the HTML file and open it in your browser to search, try examples, switch languages and copy instructions. It assembles text locally without calling a model. External links need internet access. Remove sensitive information before pasting into an assistant.'),
-    agent?'':edition.tip[l],
-    inline('!['+book.file[l]+'](assets/preview-'+t('zh','en')+'.png)',asset),
-    '## '+sectionIcon('star')+' '+t('值得下次再用吗？','Want to use this again?'),
-    edition.keep[l]+' '+t('关注 [@crazycodeboy]('+profile+')，可以看到这个系列的新案例。','Follow [@crazycodeboy]('+profile+') for more worked examples.'),
-    '**'+t('同系列','More in this series')+'**　'+other.join(' · '),
-    t('有让 AI 答错的好例子？[提交一道题]('+repo+'/issues/new/choose)，带上脱敏输入、期望结果和判断依据。','Found a case where an assistant gets it wrong? [Suggest an example]('+repo+'/issues/new/choose) with anonymized input, expected output and supporting evidence.'),
-    pane(t('收录标准和核对范围','Selection and review notes')+' · '+book.reviewed,
-      t('每项都要有具体任务、可追溯的来源和能核对的结果。题目是虚构的教学示例，答案由本项目编写。已核对链接或源文件，没有逐一实测全部产品。地区、账号、费用和功能限制请以各服务为准。','Each entry needs a job, a source and a checkable outcome. These are fictional exercises with original reference answers. We reviewed links or source files. External products were not all tested hands-on. Regions, account requirements, prices and features vary.')),
-    '[Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · ['+t('图标来源','Icon credits')+'](assets/icons/NOTICE.md)'
-  )
-  write(filename(l),readme.filter(Boolean).join('\n\n'))
-
-  const pages = [
-    '# '+title+' · '+t('可复制示例','Worked examples'),
-    inline(t('返回首页','Home'),filename(l))+' · '+inline(t('English','简体中文'),guide(1-l))+' · '+get,
-    t('先复制整段试用，再换掉“材料”下方的内容。核对要点时看事实和条件，措辞可以不同。','Try an entire block, then replace the text under “Material”. Check the facts and conditions. The wording can vary.'),
-    cards.map((c,i)=>'- '+inline(number(i)+' '+c.title[l],'#'+c.id)).join('\n')
-  ]
-  cards.forEach((c,i)=>{
-    pages.push('<a id="'+c.id+'"></a>', '## '+number(i)+' · '+c.title[l],
-      (skill?inline('SKILL.md','skills/'+c.id+'/SKILL.md')+' · ':'')+c.links.map(id=>inline(resource(id).name,resource(id).url)).join(' · '),
-      fence(demo(c,l)), '**'+t('参考结果','Reference check')+'**　'+c.check[l],
-      '**'+t('常见错误','Common error')+'**　'+c.mistake[l],
-      inline(t('返回任务表','Back to tasks'),filename(l)))
+    return result
   })
-  write(guide(l),pages.join('\n\n'))
 }
-console.log(slug+' · '+cards.length+' examples, '+resources.length+' sources')
+const payload={...book,features,bundle,samples:['paste-claude','paste-codex','files-claude'].map(k=>read('kits/weekly/runs/'+k+'.txt').trim())}
+const app=read('src/app.html')
+  .replace('@@COVER@@','data:image/webp;base64,'+fs.readFileSync('assets/cover.webp').toString('base64'))
+  .replace('@@BOOK@@',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
+  .replace('@@SEARCH@@',()=>read('src/search.mjs').split('// Module exports')[0])
+  .replace('@@FORMAT@@',()=>read('src/format.mjs').split('// Module exports')[0])
+  .replace('@@CHECK@@',()=>read('src/check.mjs').split('// Module exports')[0])
+assert(!/@@[A-Z]+@@/.test(app))
+write('dist/awesome-agent.html',app)
+console.log('Built '+agents.length+' agent profiles and '+tasks.length+' workflows in two languages.')

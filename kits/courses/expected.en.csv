@@ -1,0 +1,4 @@
+course,level,prerequisite,duration,decision,checked,url,reason
+Google Introduction to Generative AI,Introductory,Not explicit on page,45 min,fits,2026-12-13,https://www.skills.google/course_templates/536?locale=en,45 minutes fit within three hours
+Google AI Essentials,Beginner,No experience required,<5 h,uncertain,2026-12-13,https://grow.google/ai-essentials/,The English page says under five hours. That may exceed three. Recheck regional redirects
+AI for Everyone (Coursera),Beginner,No prior experience required,7 h,too long,2026-12-13,https://www.coursera.org/learn/ai-for-everyone,Seven hours exceed three

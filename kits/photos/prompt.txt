@@ -1,0 +1,1 @@
+只读 input 中两张相机导出清单，按 path 原样保留所有行。只出预览，不去读写照片。拍摄时间同一时区，按 YYYYMMDD_HHMMSS_NN.jpg 建议新名。同一秒内按原路径升序，NN 从 01 起，独占一秒也编号。缺拍摄时间时留空新名，标 review。不能根据文件大小或时间去重。返回 CSV，表头为 path,proposed,status。状态只用 ready 或 review。最后核对行数、冲突组和空值数。

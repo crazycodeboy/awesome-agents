@@ -1,0 +1,4 @@
+course,level,prerequisite,duration,decision,checked,url,reason
+Google Introduction to Generative AI,入门,页面未明确,45 min,可安排,2026-12-13,https://www.skills.google/course_templates/536?locale=en,45 分钟在 3 小时以内
+Google AI Essentials,入门,无需经验,<5 h,无法确定,2026-12-13,https://grow.google/ai-essentials/,英文页写少于 5 小时，仍可能超过 3 小时。遇到地区跳转请重查
+AI for Everyone (Coursera),入门,无需经验,7 h,超时,2026-12-13,https://www.coursera.org/learn/ai-for-everyone,7 小时超过 3 小时

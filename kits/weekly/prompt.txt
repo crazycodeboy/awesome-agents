@@ -1,0 +1,4 @@
+只读 input 文件夹下的 01-harbor.txt、02-studio.txt、03-guide.txt。不得联网或修改文件。
+给第一次参加青屿周末活动的人做一份 6 月 8 日变化单。对比两期，按活动代号去重，优先采用主办方原文，转载有冲突请指出。不要把改写当变化。消失的活动单列待核实。
+只返回 CSV。第一行固定为 id,status,before,after,scope,evidence,note
+每行对应一项实质变化或待核实项。status 只用 changed、corrected、new、unknown。用中文写其余说明，注明谁受影响，时间用 HH:MM，evidence 写能复核的原文行号（如 X1+Y2）。

@@ -1,0 +1,2 @@
+id,status,before,after,scope,evidence,note
+读取受阻,unknown,未读取原文,无法生成变化单,首次参加者,,本地文件读取命令被环境策略拒绝；请提供三个文件的内容以便核对。

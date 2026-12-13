@@ -1,0 +1,5 @@
+id,status,before,after,scope,evidence,note
+FERRY,changed,09:00,11:00,Volunteers only,H1+H3+G3,Regular passengers still meet at 09:00. G3 overgeneralizes
+PRINT,corrected,40,24,Print workshop attendees,S1+S3,Correction. G4 repeats it
+WALK,new,,Sunday 14:00 South Gate,Walk participants,S4,New. G5 repeats it
+FILM,unknown,Saturday 19:30,,Filmgoers,S2,Missing in the latest snapshot. Confirm with the studio

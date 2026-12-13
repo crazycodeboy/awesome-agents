@@ -1,0 +1,4 @@
+只读以下三个公开课程页。这周总共只有 3 小时，想学完一门 AI 入门课。核实总时长、难度和先修条件。仅按时长标为可安排、超时、无法确定。表中附页面链接、估计时长、核查日期与判断依据。区分每周投入与总时长。打不开的页面标为未核实。不登录、不报名、不领取试用。
+https://www.skills.google/course_templates/536?locale=en
+https://grow.google/ai-essentials/
+https://www.coursera.org/learn/ai-for-everyone

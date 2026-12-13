@@ -1,0 +1,5 @@
+id,status,before,after,scope,evidence,note
+FERRY,changed,09:00,11:00,仅志愿者,H1+H3+G3,普通乘客仍为 09:00。G3 错把改期扩大到全员
+PRINT,corrected,40,24,版画报名者,S1+S3,名额勘误。G4 是转载
+WALK,new,,周日 14:00 南门,建筑导览参加者,S4,新增。G5 是转载
+FILM,unknown,周六 19:30,,电影观众,S2,本期未见，向工坊核实。不能推断取消

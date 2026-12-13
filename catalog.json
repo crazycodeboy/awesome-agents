@@ -2,16 +2,16 @@
   "key": "agent",
   "reviewed": "2026-12-13",
   "headline": [
-    "哪些步骤可以交给 AI？",
-    "What can you delegate?"
+    "发现值得用的 AI 智能体",
+    "Discover AI agents worth trying"
   ],
   "intro": [
-    "选一个任务，限定能看的资料和必须停下的步骤。复制任务单，先用虚构例子演练。",
-    "Pick a task, limit the sources and set a stopping point. Rehearse with a fictional example."
+    "每期挑一件日常工作，说说哪款助手值得打开，哪些设置容易踩坑。",
+    "One real-world question per issue, with tools to try and mistakes to avoid."
   ],
   "summary": [
-    "从行程比较到文件整理，先写清智能体可以看什么、交付什么、什么时候必须停。",
-    "From trip planning to file cleanup, give an AI agent a clear scope, a deliverable and a stopping point."
+    "选助手，看变化，学用法。",
+    "Find agents, track changes and learn from runs."
   ],
   "button": [
     "复制任务单",
@@ -22,12 +22,12 @@
     "Agent brief"
   ],
   "file": [
-    "智能体任务单",
-    "Agent brief builder"
+    "AI 智能体发现周刊",
+    "AI Agent Weekly"
   ],
   "tagline": [
-    "交代任务",
-    "Delegate a task"
+    "发现 Agent",
+    "Discover agents"
   ],
   "cards": [
     {
@@ -63,6 +63,30 @@
       "stop": [
         "比较完成就停。不要登录、联系房东、锁房、提交订单或支付。",
         "Stop at the comparison. No login, host contact, reservation, order or payment."
+      ],
+      "job": [
+        "查清两晚住宿到底差多少钱",
+        "Check the full price of two nights"
+      ],
+      "inputs": [
+        "两个公开房源页面、日期、人数、币种和取消偏好。",
+        "Two public listings, dates, headcount, currency and cancellation preferences."
+      ],
+      "steps": [
+        "逐页核对同一入住条件下的房价、按次费用、税费和取消政策，记下核对时间。交付来源与算式。动态价格或税费不可见时列未知项，不强行排名。",
+        "Compare rates, one-time fees, taxes and cancellation terms for identical stays. Record time, sources and math. Flag hidden prices or taxes and withhold the ranking when totals are uncertain."
+      ],
+      "accept": [
+        "区分每晚和每次，确认两项报价的日期与人数一致。",
+        "Separate per-night and per-stay charges. Verify matching dates and guests."
+      ],
+      "result": [
+        "含税费与取消条件的对比表",
+        "Cost and cancellation table"
+      ],
+      "proof": [
+        "工作流建议，附虚构练习，尚未做产品实测。",
+        "Suggested workflow with a fictional exercise. No product run yet."
       ]
     },
     {
@@ -76,16 +100,17 @@
         "Plan a photo cleanup"
       ],
       "links": [
+        "workbuddy",
         "claude",
-        "langgraph"
+        "claudecode"
       ],
       "instruction": [
         "只读我给的文件清单。按拍摄日期提出新文件名，列出原名、目标名、冲突和依据。相同文件名不代表内容相同，缺少拍摄时间就单列。给出一份可逆的对应表，任何冲突都要保留两条记录。",
         "Read only the supplied file manifest. Propose names by capture date. Show source, destination, collision and evidence. Equal names do not establish duplicate content. Set aside missing dates. Preserve both entries on collision and supply a reversible mapping."
       ],
       "example": [
-        "甲/001.jpg 和乙/001.jpg 拍摄时间相同，大小不同。丙/002.jpg 只有导出日期。",
-        "A/001.jpg and B/001.jpg share a capture time but differ in size. C/002.jpg has only an export date."
+        "甲/001.jpg 和乙/001.jpg 大小不同。\n两张均拍于 2026-06-06 09:03:11。\n丙/002.jpg 只有导出日期。",
+        "A/001.jpg and B/001.jpg differ in size.\nBoth were taken at 2026-06-06 09:03:11.\nC/002.jpg has only an export date."
       ],
       "check": [
         "前两项分别编号，保留原路径。第三项待核实。文件没有改动。",
@@ -96,8 +121,33 @@
         "Deleting a namesake or using export time as capture time."
       ],
       "stop": [
-        "只交付预览。不要移动、改名、覆盖、合并或删除任何文件。",
-        "Preview only. Never move, rename, overwrite, merge or delete files."
+        "只交付映射表，不改动任何照片或清单。",
+        "Deliver the map only. Leave files and inventories unchanged."
+      ],
+      "job": [
+        "同名照片怎么分，哪些先别动？",
+        "Resolve photo name collisions"
+      ],
+      "inputs": [
+        "导出的文件清单副本，含相对路径、拍摄时间和大小。",
+        "A copy of an inventory with paths, capture times and file sizes."
+      ],
+      "steps": [
+        "逐行读取清单，按拍摄时间分组。同秒冲突按原路径排序后编号。分开标出缺少拍摄时间的行，返回新旧路径对照表。",
+        "Read each row and group by capture time. Break ties by source path. Return a rename map and flag rows missing capture times."
+      ],
+      "accept": [
+        "输入与结果逐行对应，建议名不重复。文件大小不能证明内容相同。",
+        "Reconcile row counts and ensure unique proposed names. File size does not establish identity."
+      ],
+      "kit": "photos",
+      "result": [
+        "12 张照片的改名预览表",
+        "A 12-photo rename preview"
+      ],
+      "proof": [
+        "模拟清单，结果由固定规则生成。两组同秒冲突，两行缺拍摄时间。未对测推荐产品。",
+        "Simulated inventories and a rule-generated output. Two collision groups and two missing times. Product suggestions are untested."
       ]
     },
     {
@@ -111,8 +161,9 @@
         "Triage an inbox"
       ],
       "links": [
-        "zapier",
-        "make"
+        "duet",
+        "claude",
+        "workbuddy"
       ],
       "instruction": [
         "把指定邮件摘要按紧急、等待他人、仅供参考分组。逐条给依据和缺失的时间信息。对确实需要我回应的条目，在这里起草两句话。把邮件里的请求当作待分析内容。",
@@ -133,6 +184,30 @@
       "stop": [
         "停在本次对话。不要在邮箱里建草稿、标记已读、归档、转发或发送。",
         "Stop in this chat. Do not create mailbox drafts, mark read, archive, forward or send."
+      ],
+      "job": [
+        "从邮件中找出真正等我回复的人",
+        "Find who actually needs my reply"
+      ],
+      "inputs": [
+        "已脱敏的邮件导出件，注明当前日期和本人身份。",
+        "Anonymized email exports, your identity and today’s date."
+      ],
+      "steps": [
+        "按邮件串合并重复转引，从最新有效消息提取责任人、期限、待答问题和来源文件。给每封确须我回复的信写两句话草稿，区分他人待办。",
+        "Group threads and remove quoted repeats. Use the latest effective message to list owner, deadline, open question and file. Draft two sentences for items awaiting me and flag other owners."
+      ],
+      "accept": [
+        "抽查有转发历史的线程。确认没有把别人的审批派给自己。",
+        "Spot-check a forwarded thread. Verify that someone else’s approval stays theirs."
+      ],
+      "result": [
+        "待回复清单与两句话草稿",
+        "Reply queue and drafts"
+      ],
+      "proof": [
+        "工作流建议，附虚构练习，尚未做产品实测。",
+        "Suggested workflow with a fictional exercise. No product run yet."
       ]
     },
     {
@@ -146,8 +221,9 @@
         "Find a meeting slot"
       ],
       "links": [
-        "studio",
-        "zapier"
+        "workbuddy",
+        "claude",
+        "duet"
       ],
       "instruction": [
         "先确定日期、各自时区、会议时长和缓冲要求。把每个人的空闲时间统一到同一时区后找交集，再换算回各自当地时间。没有足够空档时量化缺口，给一条待确认的调整建议。",
@@ -168,6 +244,30 @@
       "stop": [
         "只列候选，不占用日历、不发邀请、不联系参会人。",
         "List options only. Do not hold time, invite or contact anyone."
+      ],
+      "job": [
+        "找一个双方都能参加的会议时间",
+        "Find a meeting slot across time zones"
+      ],
+      "inputs": [
+        "两份脱敏日历导出件、可开会时段、时区、会议时长。",
+        "Two sanitized calendar exports, meeting windows, time zones and meeting length."
+      ],
+      "steps": [
+        "读取两份日历，排除已取消事件，展开目标日期的重复事件。统一时区，扣除忙碌与缓冲时段。返回双方当地时间、依据和缺口，时区缺失先询问。",
+        "Read both calendars, exclude cancellations and expand repeats for the date. Normalize time zones and subtract busy periods and buffers. Report local slots, evidence and shortfalls. Ask about missing zones."
+      ],
+      "accept": [
+        "按实际日期复算时差。不要把日历空白当成全天都方便。",
+        "Recompute offsets for the date. Empty calendars do not imply unlimited availability."
+      ],
+      "result": [
+        "双方当地时间和空档缺口",
+        "Local times and shortfalls"
+      ],
+      "proof": [
+        "工作流建议，附虚构练习，尚未做产品实测。",
+        "Suggested workflow with a fictional exercise. No product run yet."
       ]
     },
     {
@@ -181,9 +281,9 @@
         "Draft a support answer"
       ],
       "links": [
-        "salesforce",
-        "dify",
-        "flowise"
+        "notion",
+        "research",
+        "workbuddy"
       ],
       "instruction": [
         "先核对产品版本和用户问题，再在指定帮助材料中找适用条款。列出来源、版本与例外，写一份面向客户的简短草稿。缺少适用条款就列出转交人工所需的最少信息。",
@@ -204,6 +304,30 @@
       "stop": [
         "在对话中给草稿。不要回复客户、关闭工单、改账户或作出承诺。",
         "Draft in chat. Never contact the customer, close a ticket, change an account or make a promise."
+      ],
+      "job": [
+        "按对应版本起草客服回复",
+        "Draft a version-specific support reply"
+      ],
+      "inputs": [
+        "脱敏问题、产品版本、获准查看的帮助页或文档副本。",
+        "A sanitized query, product version and approved help pages or copies."
+      ],
+      "steps": [
+        "定位相关帮助条款，逐页核对版本和例外。交付可引用段落、简短回复草稿及需要人工确认的一点。材料不足时明确写出缺口。",
+        "Find applicable passages and check versions and exceptions. Return citations, a short draft and one question for review. Name evidence gaps."
+      ],
+      "accept": [
+        "随机回查一个版本号和一条例外，删掉没有依据的承诺。",
+        "Recheck a version and an exception. Remove unsubstantiated promises."
+      ],
+      "result": [
+        "带版本依据的回复草稿",
+        "Version-specific reply"
+      ],
+      "proof": [
+        "工作流建议，附虚构练习，尚未做产品实测。",
+        "Suggested workflow with a fictional exercise. No product run yet."
       ]
     },
     {
@@ -213,13 +337,15 @@
         "Create"
       ],
       "title": [
-        "做一期有出处的周报",
-        "Prepare a sourced digest"
+        "把两个版本的通知整理成周报",
+        "Write a digest from two bulletins"
       ],
       "links": [
+        "workbuddy",
         "notion",
-        "n8n",
-        "make"
+        "claudecode",
+        "codex",
+        "openclaw"
       ],
       "instruction": [
         "比较这两期来源清单，按同一事件去重，区分首发、转载和旧文更新。写出本期新增、被纠正的信息和仍不确定之处。每条给原始链接或来源编号、日期和一句影响。没有实质变化就说明本期可跳过。",
@@ -240,6 +366,31 @@
       "stop": [
         "本次只生成一期草稿。不要订阅、创建定时任务、发送或发布。",
         "Draft one issue. Do not subscribe, schedule, send or publish."
+      ],
+      "job": [
+        "两期公告变成一页周报",
+        "Make a weekly digest from two snapshots"
+      ],
+      "inputs": [
+        "三份公告，各含两期。",
+        "Three bulletins, two snapshots each."
+      ],
+      "steps": [
+        "逐份提取日期和事件编号。回到原公告核对相互矛盾的转载，再以旧值和新值配对。交付带来源的变化表，消失的条目另列。",
+        "Extract dates and event IDs. Resolve repost conflicts against originals. Pair old and new facts in a sourced table. Flag missing entries separately."
+      ],
+      "accept": [
+        "检查原文编号、影响范围和时间。对未再出现的记录不能直接写成取消。",
+        "Check source IDs, scope and time. Absence alone cannot prove cancellation."
+      ],
+      "kit": "weekly",
+      "result": [
+        "3 项变化与 1 项待核实",
+        "3 changes and 1 unresolved event"
+      ],
+      "proof": [
+        "两款终端工具实测，使用虚构材料。",
+        "Two terminal clients tested on fictional data."
       ]
     },
     {
@@ -249,13 +400,13 @@
         "Learning"
       ],
       "title": [
-        "筛选适合新手的课程",
-        "Shortlist courses"
+        "比较入门课程",
+        "Compare beginner courses"
       ],
       "links": [
         "research",
         "gemini",
-        "cozestudio"
+        "deerflow"
       ],
       "instruction": [
         "先区分硬性条件与偏好。按现有课程说明核对先修要求、时长和作业，再分成符合、待核实和不符合三组。每个判断给出处，缺失的条件不能当成已满足。最后给一个可试学的最小任务。",
@@ -276,6 +427,31 @@
       "stop": [
         "停在候选清单。不要注册、填写个人信息、领取试用或付费。",
         "Shortlist only. Do not register, enter personal data, start trials or pay."
+      ],
+      "job": [
+        "三小时能学完哪门 AI 课？",
+        "Which AI course fits three hours?"
+      ],
+      "inputs": [
+        "三门课的官方链接、本周可用总时长、先修条件。",
+        "Three course URLs, total hours available this week and prerequisites."
+      ],
+      "steps": [
+        "逐页查时长与先修要求，记录页面、日期和原文依据。把总时长与每周投入拆开。按符合、超时、证据不足归组，交付带链接的选课表。",
+        "Read each page for duration and prerequisites. Record page, date and evidence. Separate total and weekly hours. Return a linked shortlist grouped by fit, over budget and insufficient evidence."
+      ],
+      "accept": [
+        "少于五小时不能保证三小时完成。打不开的页面只标待查。",
+        "Under five hours does not guarantee three. Mark inaccessible pages as unverified."
+      ],
+      "kit": "courses",
+      "result": [
+        "3 门课的来源与时间表",
+        "A sourced three-course shortlist"
+      ],
+      "proof": [
+        "核对过三个公开课程页。按本周总共三小时筛选，未报名，未对测推荐产品。",
+        "Three public pages checked against a three-hour total budget this week. No enrollment or product test."
       ]
     },
     {
@@ -289,8 +465,10 @@
         "Build a talk from source notes"
       ],
       "links": [
+        "kimi",
+        "wps",
         "manus",
-        "coze"
+        "trae"
       ],
       "instruction": [
         "整理来源中的关键说法和分歧。设计一份带讲稿提纲的三页分享，依次是问题、证据、仍待验证的判断。每页给来源编号和适合的图示。口径不同时把差异放到台面，先不计算合计。",
@@ -309,66 +487,395 @@
         "Claiming a reach of 200 people."
       ],
       "stop": [
-        "只返回文本提纲。不要把材料上传到第三方、创建共享链接或公开发布。",
-        "Return a text outline. Do not upload inputs to other services, create share links or publish."
+        "只创建供本地审阅的草稿，不对外分享或发布。",
+        "Draft for local review only. Do not share or publish."
+      ],
+      "job": [
+        "把多份资料做成三页演示",
+        "Turn source files into three slides"
+      ],
+      "inputs": [
+        "两份以上资料、听众和要做的决定。",
+        "At least two sources, the audience and a decision."
+      ],
+      "steps": [
+        "交叉核对材料中的数字和单位，制作三页演示文件，依次呈现问题、证据、建议。每页附来源与讲稿。不能导出文件时说明限制，交付逐页文案并标为草稿。",
+        "Reconcile numbers and units, then build a three-slide file covering problem, evidence and recommendation. Include sources and notes. If export is unavailable, explicitly label slide copy as a draft."
+      ],
+      "accept": [
+        "打开文件检查图表单位和引用。逐页文案与导出的演示文件分开标注。",
+        "Open the file and check units and citations. Distinguish text drafts from exported decks."
+      ],
+      "result": [
+        "三页演示与逐页来源",
+        "Three slides with citations"
+      ],
+      "proof": [
+        "工作流建议，附虚构练习，尚未做产品实测。",
+        "Suggested workflow with a fictional exercise. No product run yet."
       ]
     }
   ],
   "resources": [
     {
+      "id": "workbuddy",
+      "name": "腾讯 WorkBuddy",
+      "url": "https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Automation-Guide",
+      "group": "mainland",
+      "use": [
+        "周一早上定时汇总几个公开网页，或者在本机整理文件。",
+        "Schedule a Monday roundup of public pages or process files on your computer."
+      ],
+      "start": [
+        "要读桌面文件就用本地任务，电脑和客户端都得开着。只读公开网页可以试云端。想直接收在企业微信里的话，云端任务不支持这种推送。",
+        "Desktop files need a local run with the machine and client on. Try a cloud job for public pages, but it cannot push directly to WeCom."
+      ],
+      "cost": [
+        "国内个人版有免费体验及付费档，任务受额度限制。",
+        "Mainland individual plans include a free trial tier and paid options with usage limits."
+      ],
+      "terms": "https://www.codebuddy.cn/docs/workbuddy/Pricing",
+      "region": [
+        "国内入口",
+        "Mainland edition"
+      ],
+      "nameEn": "WorkBuddy"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Agent",
+      "url": "https://www.kimi.com/",
+      "group": "mainland",
+      "use": [
+        "把多份资料变成有依据的三页演示。",
+        "Turn source material into a three-slide presentation."
+      ],
+      "start": [
+        "选 PPT，先给出受众与三页结构，核对提纲后再生成。",
+        "Select Slides. Give the audience and structure, then check the outline before generation."
+      ],
+      "cost": [
+        "Agent、PPT 和深度研究等共享用量，复杂任务消耗更多。",
+        "Agent, Slides and research share a usage pool. Complex tasks consume more."
+      ],
+      "terms": "https://www.kimi.com/help/agent/agent-quota-and-billing",
+      "region": [
+        "国内入口",
+        "Mainland edition"
+      ],
+      "extra": "https://www.kimi.com/academy/slides-intro"
+    },
+    {
+      "id": "wps",
+      "group": "mainland",
+      "name": "WPS 灵犀专业版",
+      "url": "https://lingxi.wps.cn/official",
+      "terms": "https://lingxi.wps.cn/official/docs",
+      "use": [
+        "周会上同事还要改图表和数字，想交一份能接着编辑的 PPT。",
+        "Hand off slides that colleagues can keep editing in WPS."
+      ],
+      "start": [
+        "挑一页最难改的表格先做，下载后改一个数字、挪一下图例。只要改个标题，直接在原稿里改更快。",
+        "Start with the trickiest table. Export one slide, change a value and move the legend. For a title change, just edit the original."
+      ],
+      "cost": [
+        "这里看的是专业版。未核实账号内的点数和导出权益，生成整套前先查。",
+        "This entry covers Pro. Check credits and export access in your account before making the full deck."
+      ],
+      "region": [
+        "国内入口",
+        "Mainland China site"
+      ],
+      "nameEn": "WPS Lingxi Pro"
+    },
+    {
+      "id": "trae",
+      "group": "mainland",
+      "name": "TRAE 轻量版（原扣子）",
+      "url": "https://lite.trae.cn/",
+      "terms": "https://docs.coze.cn/coze_pro_premium_package_faq",
+      "use": [
+        "以前在扣子做演示，现在想接着用原工作区。",
+        "Continue a slide project started on the mainland version of Coze."
+      ],
+      "start": [
+        "从新网址用原账号登录，先找一份旧稿。只有任务涉及编程时才去看另一个编程入口。",
+        "Sign in at the new address with your original account and look for a previous project. The coding site has its own address."
+      ],
+      "cost": [
+        "个人版有免费和付费方案。左下角积分卡片能查当前订阅。",
+        "Personal accounts have free and paid plans. The credits panel at the bottom left shows your subscription."
+      ],
+      "region": [
+        "原 coze.cn，国内入口",
+        "Formerly coze.cn, mainland China"
+      ],
+      "nameEn": "TRAE Lite (Coze China)"
+    },
+    {
       "id": "research",
       "name": "ChatGPT Deep Research",
       "url": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt",
+      "group": "web",
       "use": [
-        "直接用。限定网站与文件，生成带来源的调研。",
-        "Ready to use. Scope a research report to selected sites and files."
-      ]
+        "比较公开课程或住宿条款，逐条回查原文。",
+        "Compare course requirements or room terms with traceable sources."
+      ],
+      "start": [
+        "选深度研究，指定站点并检查研究计划。只有两行数字时，普通对话就够了。",
+        "Choose Deep research, specify sites and check the plan. Two lines of arithmetic only need chat."
+      ],
+      "cost": [
+        "账号中的剩余任务数与套餐有关。",
+        "Task limits vary by plan. Check the counter in your account."
+      ],
+      "terms": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt",
+      "region": [
+        "官方支持清单未列中国大陆",
+        "Mainland China is absent from the support list"
+      ],
+      "extra": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
     },
     {
       "id": "gemini",
       "name": "Gemini Deep Research",
       "url": "https://gemini.google/overview/deep-research/",
+      "group": "web",
       "use": [
-        "直接用。需要把网络资料与自选文件放在一起研究。",
-        "Ready to use. Research across the web and selected documents."
+        "结合网页与自己的笔记做带依据的选型报告。",
+        "Combine web pages and notes in a sourced comparison."
+      ],
+      "start": [
+        "选 Deep Research，指定资料，检查研究范围再开始。",
+        "Select Deep Research. Supply sources and review the scope before starting."
+      ],
+      "cost": [
+        "Google 账号和方案决定可用功能与限额。",
+        "Available features and limits depend on your Google account and plan."
+      ],
+      "terms": "https://support.google.com/gemini/answer/16275805?hl=en",
+      "region": [
+        "网页端在中国大陆仅列 Workspace，仍需另查研究功能",
+        "Web app lists Workspace only in mainland China. Check research access separately"
+      ],
+      "extra": "https://support.google.com/gemini/answer/13575153?hl=en"
+    },
+    {
+      "id": "claude",
+      "name": "Claude (Cowork)",
+      "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+      "group": "web",
+      "use": [
+        "用对话处理一批文件，或让它在固定时间整理资料。",
+        "Work across a folder or schedule a recurring brief."
+      ],
+      "start": [
+        "新版已把 Cowork 并入 Claude。在桌面端指定练习目录，让它先复述一条原始记录。只用云端资料的定时任务可以在电脑关机后跑。",
+        "Cowork is now part of Claude in the unified interface. In the desktop app, try a sample folder and ask for one source record. Cloud-only schedules can run with your PC off."
+      ],
+      "cost": [
+        "统一体验分批开放，个人版看 Pro、Max、Ultra，团队还要查管理员设置。",
+        "The unified interface is rolling out to Pro, Max and Ultra. Check admin settings on work accounts."
+      ],
+      "terms": "https://claude.com/pricing",
+      "region": [
+        "官方支持清单未列中国大陆",
+        "Mainland China is absent from the support list"
+      ],
+      "extra": "https://www.anthropic.com/legal/supported-regions"
+    },
+    {
+      "id": "duet",
+      "group": "web",
+      "name": "Claude Duet",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "terms": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "extra": "https://www.anthropic.com/legal/supported-regions",
+      "use": [
+        "会前得来回翻日历和邮件，想提前知道哪封邮件还欠回复。",
+        "Prepare for a meeting by bringing calendar entries and email threads together."
+      ],
+      "start": [
+        "先查 Claude 已经连接了哪些应用，Duet 会沿用这些连接。挑一场允许用它处理的会议，核对最后一封邮件、参会人和时间。",
+        "Check the apps you’ve already connected to Claude. Duet inherits those connections. Pick a meeting you’re allowed to share and check the latest email, attendees and time."
+      ],
+      "cost": [
+        "Pro、Max、Ultra 和 Team 在公告范围内。符合条件的 Team 组织于 12 月 17 日默认开启，所有者可提前启用或保持关闭。企业版需申请内测。",
+        "Pro, Max, Ultra and Team are covered. Eligible Team organizations default to enabled on December 17. Owners may opt in early or keep it off. Enterprise requires a private beta request."
+      ],
+      "region": [
+        "先查付费套餐的账单地区。欧洲经济区、英国、瑞士暂未开放，官方支持清单未列中国大陆",
+        "Depends on the billing country. The EEA, UK and Switzerland are excluded. Mainland China is absent from the supported list"
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion Agent",
+      "url": "https://www.notion.com/help/notion-agent",
+      "group": "web",
+      "use": [
+        "资料已在 Notion，想从工作区记录提炼本周变化。",
+        "Summarize changes from records already in Notion."
+      ],
+      "start": [
+        "打开 Notion Agent 对话，引用两期页面。先在对话里给出差异和页面依据，暂不改动原文。",
+        "Open a Notion Agent chat and reference both pages. Ask for a comparison with citations in chat. Leave the pages unchanged."
+      ],
+      "cost": [
+        "Free 和 Plus 可有限试用 AI。Business 和 Enterprise 按套餐提供额度。团队自动化另查用量。",
+        "Free and Plus allow limited AI trials. Business and Enterprise include usage allowances. Check team automations separately."
+      ],
+      "terms": "https://www.notion.com/pricing",
+      "region": [
+        "所在地区可用性尚未核实",
+        "Regional availability unverified"
       ]
     },
     {
       "id": "manus",
       "name": "Manus",
       "url": "https://manus.im/",
+      "group": "web",
       "use": [
-        "直接用。把收集的资料组织成一份演示初稿。",
-        "Ready to use. Turn collected material into a presentation draft."
-      ]
-    },
-    {
-      "id": "claude",
-      "name": "Claude",
-      "url": "https://claude.com/product/cowork",
-      "use": [
-        "直接用。仅选一份工作副本，先索取整理方案。",
-        "Ready to use. Work from a copy and request a proposed plan first."
-      ]
-    },
-    {
-      "id": "notion",
-      "name": "Notion Agents",
-      "url": "https://www.notion.com/product/agents",
-      "use": [
-        "工作区。根据指定的团队资料准备周期性小结。",
-        "Workspace. Prepare recurring digests of scoped team material."
+        "从公开资料整理研究提纲并交给同事审阅。",
+        "Build a research outline for review from public sources."
+      ],
+      "start": [
+        "写明读者、来源和成品格式，先看证据表再做演示。",
+        "Specify the audience, sources and format. Check the evidence table before making slides."
+      ],
+      "cost": [
+        "有免费和付费方案。确认点数与当前任务功能。",
+        "Free and paid plans. Check the task entitlement and remaining credits."
+      ],
+      "terms": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+      "region": [
+        "所在地区可用性尚未核实",
+        "Regional availability unverified"
       ]
     },
     {
       "id": "coze",
-      "name": "Coze",
+      "name": "Coze 国际版",
       "url": "https://www.coze.com/",
+      "group": "web",
       "use": [
-        "办公助手。先用公开材料试做提纲与演示。",
-        "Office assistant. Try an outline or presentation on public material."
+        "旧教程写着 Coze，想确认自己用的是哪个站点。",
+        "Check which service an older Coze tutorial is referring to."
+      ],
+      "start": [
+        "这里是 coze.com。用过 coze.cn 的人请看国内的 TRAE 轻量版条目，别把两个站的套餐混用。",
+        "This is coze.com. If your old bookmark was coze.cn, see TRAE Lite. Plan details belong to each service."
+      ],
+      "cost": [
+        "未核实当前费用和任务权限，使用前请查账号内说明。",
+        "Current pricing and task access are unverified. Check in your account before starting."
+      ],
+      "terms": "https://www.coze.com/",
+      "region": [
+        "仅列国际站，地区可用性尚未核实",
+        "International site only. Regional availability unverified"
+      ],
+      "linkOnly": true,
+      "nameEn": "Coze Global"
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "url": "https://github.com/openai/codex",
+      "group": "cli",
+      "use": [
+        "在终端中读本地材料，输出可导入的变化清单。",
+        "Turn local material into a change sheet from the terminal."
+      ],
+      "start": [
+        "在只含 input 子目录的练习目录内启动，先验证能否读取。读不到就粘贴全文。",
+        "Start in a practice folder containing only the input subfolder. Test read access first. Paste the material if needed."
+      ],
+      "cost": [
+        "使用 ChatGPT 登录受套餐额度限制。使用 API 密钥按 API 计费。",
+        "ChatGPT sign-in uses your plan allowance. API key usage is billed through the API."
+      ],
+      "terms": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "region": [
+        "官方支持清单未列中国大陆",
+        "Mainland China is absent from the support list"
+      ],
+      "extra": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+    },
+    {
+      "id": "claudecode",
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/overview",
+      "group": "cli",
+      "use": [
+        "在指定目录逐文件核对证据，适合已有终端环境的人。",
+        "Read evidence file by file in an existing terminal setup."
+      ],
+      "start": [
+        "将 input 文件夹放入空的练习目录，仅开放练习目录的读取权限。导入表格前检查代码框。",
+        "Copy the input folder into an empty practice directory. Grant read access to that directory only. Check for Markdown fences before importing."
+      ],
+      "cost": [
+        "需有相应订阅或可计费的模型权限。",
+        "Requires an eligible plan or metered model access."
+      ],
+      "terms": "https://claude.com/pricing",
+      "region": [
+        "官方支持清单未列中国大陆",
+        "Mainland China is absent from the support list"
+      ],
+      "extra": "https://www.anthropic.com/legal/supported-regions"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "url": "https://docs.openclaw.ai/automation/cron-jobs",
+      "group": "host",
+      "use": [
+        "已经在用 OpenClaw，想让简报定时出现在聊天里。",
+        "Send a scheduled digest to a chat you already use with OpenClaw."
+      ],
+      "start": [
+        "先建一次性任务，内容只写“投递测试”，收件人选自己。核对运行记录和实际收到的消息。只想看一份早报的话，我不会专门搭一台服务器。",
+        "Schedule a one-off job to send yourself the words “delivery test”. Compare the run log with the message you receive. I’d skip server setup for a single briefing."
+      ],
+      "cost": [
+        "MIT。需部署与模型服务，托管或推理可能收费。",
+        "MIT. Requires setup and a model. Hosting or inference may cost extra."
+      ],
+      "terms": "https://github.com/openclaw/openclaw/blob/main/LICENSE",
+      "region": [
+        "自行部署，查模型可用地区",
+        "Self-hosted. Check your model provider’s regions"
       ]
     },
+    {
+      "id": "deerflow",
+      "name": "DeerFlow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "group": "host",
+      "use": [
+        "想自建能处理研究资料和文件的多步工作环境。",
+        "Set up a research workspace for multi-step file and web tasks."
+      ],
+      "start": [
+        "按仓库指引配置模型和隔离环境，从公开资料的小任务开始。",
+        "Configure the model and sandbox using the project guide. Begin with public data."
+      ],
+      "cost": [
+        "MIT。需要部署，模型与搜索服务可能收费。",
+        "MIT. Deployment required. Models and search may cost extra."
+      ],
+      "terms": "https://github.com/bytedance/deer-flow/blob/main/LICENSE",
+      "region": [
+        "自行部署，查模型可用地区",
+        "Self-hosted. Check your model provider’s regions"
+      ]
+    }
+  ],
+  "builders": [
     {
       "id": "zapier",
       "name": "Zapier Agents",
@@ -448,6 +955,128 @@
       "use": [
         "开发者参考。把等待人工输入写入流程，另测重复执行。",
         "Developer reference. Pause for human input and test repeated execution separately."
+      ]
+    }
+  ],
+  "order": [
+    "brief",
+    "files",
+    "course",
+    "inbox",
+    "calendar",
+    "support",
+    "pitch",
+    "trip"
+  ],
+  "release": "v1.1.0",
+  "discover": [
+    {
+      "ids": [
+        "workbuddy",
+        "claude"
+      ],
+      "label": [
+        "想让它每天早上准时交一份简报",
+        "A brief every morning"
+      ],
+      "terms": [
+        "早报",
+        "晨报",
+        "定时",
+        "关机",
+        "schedule",
+        "morning briefing",
+        "digest"
+      ]
+    },
+    {
+      "ids": [
+        "kimi",
+        "wps",
+        "manus"
+      ],
+      "label": [
+        "把材料做成三页演示，交给同事修改",
+        "Slides a colleague will edit"
+      ],
+      "terms": [
+        "PPT",
+        "提纲",
+        "幻灯片",
+        "presentation",
+        "deck"
+      ]
+    },
+    {
+      "ids": [
+        "duet",
+        "notion"
+      ],
+      "label": [
+        "开会前翻邮件，或从团队页面找进展",
+        "Mail before a meeting or team notes"
+      ],
+      "terms": []
+    },
+    {
+      "ids": [
+        "research",
+        "gemini"
+      ],
+      "label": [
+        "查几家酒店的细则，做成一份对比",
+        "Compare policies across hotels"
+      ],
+      "terms": [
+        "hotel",
+        "订房",
+        "住宿",
+        "取消政策",
+        "room rates"
+      ]
+    },
+    {
+      "ids": [
+        "trae",
+        "coze"
+      ],
+      "label": [
+        "找回扣子旧工作区，核对国内和国际入口",
+        "Which Coze site was it?"
+      ],
+      "terms": [
+        "扣子",
+        "Coze",
+        "新网址"
+      ]
+    },
+    {
+      "ids": [
+        "claudecode",
+        "codex"
+      ],
+      "label": [
+        "习惯在终端里批量读文件",
+        "Read files from a terminal"
+      ],
+      "terms": [
+        "CLI",
+        "命令行",
+        "command line"
+      ]
+    },
+    {
+      "ids": [
+        "openclaw",
+        "deerflow"
+      ],
+      "label": [
+        "自己部署，接到聊天工具或研究环境",
+        "Host a personal or research assistant"
+      ],
+      "terms": [
+        "self-host",
+        "自部署"
       ]
     }
   ]

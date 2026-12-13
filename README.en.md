@@ -1,147 +1,103 @@
-<h1 align="center"><img src="assets/cover.webp" width="100%" alt="Awesome Agent · Agent brief builder"></h1>
+<h1 align="center"><img src="assets/cover.webp" width="100%" alt="Awesome Agent · AI Agent Weekly"></h1>
 
-<p align="center"><a href="https://awesome.re"><img src="assets/icons/awesome.svg" alt="Awesome"></a> &nbsp; <a href="https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html"><img src="assets/icons/download.svg" alt="Offline · HTML"></a> &nbsp; <a href="https://github.com/crazycodeboy"><img src="assets/icons/author.svg" alt="Follow crazycodeboy on GitHub"></a></p>
+<p align="center"><a href="https://awesome.re"><img src="assets/icons/awesome.svg" alt="Awesome"></a> &nbsp; <a href="https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html"><img src="assets/icons/download.svg" alt="Offline HTML"></a> &nbsp; <a href="https://github.com/crazycodeboy"><img src="assets/icons/author.svg" alt="Follow crazycodeboy on GitHub"></a></p>
 
-<p align="center"><strong>Delegate the legwork. Decide where the agent must stop.</strong></p>
+<p align="center"><strong>Discover AI agents worth trying</strong>　<a href="README.md">简体中文</a></p>
 
-<p align="center"><a href="#tasks"><strong>Briefs</strong></a> &nbsp;·&nbsp; <a href="https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html">Offline</a> &nbsp;·&nbsp; <a href="examples.en.md">8 examples</a> &nbsp;·&nbsp; <a href="README.md">简体中文</a></p>
+<p align="center"><a href="weekly/001.en.md">Weekly</a> · <a href="#agents">Agents</a> · <a href="updates.en.md">News</a> · <a href="#tasks">Tips</a> · <a href="answers.en.md">Q&A</a></p>
 
-## <img src="assets/icons/bullseye.svg" width="26" height="26" alt=""> Can the cheaper room cost more for two nights?
+[![Will my 8 am brief arrive if my laptop is off?](assets/issue-001.en.svg)](weekly/001.en.md)
 
-A nightly rate can hide the real cost. Give an agent this comparison.
+**Leaving the laptop on all night won’t help.** A WorkBuddy cloud job can’t read your desktop files. A local job needs both computer and client running. For public pages, the cloud works with the laptop off, but can’t push the result directly to WeCom.
 
-```text
-Two nights. Tax included.
-A costs ¥380 per night,
-plus ¥100 cleaning once.
-B costs ¥420 a night.
-No extra fees for B.
-Compare. Do not book.
-```
+**[#001 · Can I shut down?](weekly/001.en.md)** · [Try the CSV](weekly/001.en.md#dry-run) · [Archive](weekly/README.en.md)
 
-<details>
-<summary><strong>Reveal the totals and the stopping point</strong></summary>
+## <img src="assets/icons/sparkles.svg" width="26" height="26" alt=""> Also this week
 
-**B saves ¥20.** A is 380 × 2 + 100 = ¥860. B is 420 × 2 = ¥840.
+- **Dec 11**　[Coze in China has a new address. What should you change?](updates.en.md#bookmark)
+- **Dec 10**　[Claude Duet dropped the waitlist. Does it need your inbox?](updates.en.md#duet-launch)
+- **Dec 10**　[A WorkBuddy fix for tasks that ran on a locked PC](updates.en.md#lock)
+- **Dec 9**　[Ask a side question in WorkBuddy without losing the draft](updates.en.md#aside)
 
-**Stop here.** Cancellation terms are missing. Return the comparison and the open question. Do not contact a host, reserve or pay.
+<a id="agents"></a>
 
-[Get the full comparison brief](examples.en.md#trip)
+## <img src="assets/icons/rocket.svg" width="26" height="26" alt=""> Find an agent
 
-</details>
+**I’d try one slide before making the whole deck.** For a rough outline, I’d start in Kimi. If a teammate needs to edit the charts, I’d export the hardest slide from WPS Lingxi and see if the chart updates when they change a number. [How I’d choose](answers.en.md#slides)
+
+Open a name for first steps, pricing and regional limits.
+
+| What you have | Where to start |
+| --- | --- |
+| A brief every morning | [WorkBuddy](agents.en.md#workbuddy) · [Claude (Cowork)](agents.en.md#claude) |
+| Slides a colleague will edit | [Kimi Agent](agents.en.md#kimi) · [WPS Lingxi Pro](agents.en.md#wps) · [Manus](agents.en.md#manus) |
+| Mail before a meeting or team notes | [Claude Duet](agents.en.md#duet) · [Notion Agent](agents.en.md#notion) |
+| Compare policies across hotels | [ChatGPT Deep Research](agents.en.md#research) · [Gemini Deep Research](agents.en.md#gemini) |
+| Which Coze site was it? | [TRAE Lite (Coze China)](agents.en.md#trae) · [Coze Global](agents.en.md#coze) |
+| Read files from a terminal | [Claude Code](agents.en.md#claudecode) · [Codex CLI](agents.en.md#codex) |
+| Host a personal or research assistant | [OpenClaw](agents.en.md#openclaw) · [DeerFlow](agents.en.md#deerflow) |
+
+**[Browse all 15 listings](agents.en.md)** · [Builder resources](agents.en.md#build)
+
+## <img src="assets/icons/bullseye.svg" width="26" height="26" alt=""> Questions worth asking
+
+- [Kimi or WPS Lingxi for three slides?](answers.en.md#slides)
+- [Do two hotel prices warrant deep research?](answers.en.md#research-pick)
+- [What do an agent, a skill and a connector each do?](answers.en.md#three-parts)
+- [It remembers my format. Why are the figures stale?](answers.en.md#memory)
+- [The run finished. Where is the message?](answers.en.md#delivered)
+
+[Ask a question](https://github.com/crazycodeboy/awesome-agent/issues/new?template=question.md). Tell me what you have, what you need and where you got stuck.
 
 <a id="tasks"></a>
-
-## <img src="assets/icons/rocket.svg" width="26" height="26" alt=""> Choose a brief
-
-8 briefs and 15 tools. Each brief sets sources, a deliverable and a stopping point.
-
-[Everyday](#group-trip) · [Work](#group-inbox) · [Create](#group-brief) · [Learning](#group-course) · [Offline edition](#offline)
-
-> Rehearse with fictional data. Written instructions cannot enforce permissions. Set real limits in your tool.
-
 <a id="group-trip"></a>
-
-### Everyday
-
-| Open a brief | Stopping point |
-| --- | --- |
-| [Compare stays before booking](examples.en.md#trip) | Stop at the comparison. No login, host contact, reservation, order or payment. |
-| [Plan a photo cleanup](examples.en.md#files) | Preview only. Never move, rename, overwrite, merge or delete files. |
-
 <a id="group-inbox"></a>
-
-### Work
-
-| Open a brief | Stopping point |
-| --- | --- |
-| [Triage an inbox](examples.en.md#inbox) | Stop in this chat. Do not create mailbox drafts, mark read, archive, forward or send. |
-| [Find a meeting slot](examples.en.md#calendar) | List options only. Do not hold time, invite or contact anyone. |
-| [Draft a support answer](examples.en.md#support) | Draft in chat. Never contact the customer, close a ticket, change an account or make a promise. |
-
 <a id="group-brief"></a>
-
-### Create
-
-| Open a brief | Stopping point |
-| --- | --- |
-| [Prepare a sourced digest](examples.en.md#brief) | Draft one issue. Do not subscribe, schedule, send or publish. |
-| [Build a talk from source notes](examples.en.md#pitch) | Return a text outline. Do not upload inputs to other services, create share links or publish. |
-
 <a id="group-course"></a>
 
-### Learning
+## <img src="assets/icons/open_book.svg" width="26" height="26" alt=""> Field notes
 
-| Open a brief | Stopping point |
-| --- | --- |
-| [Shortlist courses](examples.en.md#course) | Shortlist only. Do not register, enter personal data, start trials or pay. |
+**Both assistants found all three changes in pasted text. Then I put the notices in a folder.**
 
-## <img src="assets/icons/open_book.svg" width="26" height="26" alt=""> Ready to use or build your own?
+Claude Code’s table needed two lines removed before import. Codex CLI failed to read the sources twice on this Windows machine. I’d ask for one quote per file before trusting the draft.
 
-For a one-off task, start with an assistant. Compare builders and deployment needs for repeated team workflows.
+[Five runs and their setup](comparison.en.md) · [Try the fictional notices](kits/weekly/paste.en.txt)
 
 <details>
-<summary><strong>Ready-to-use assistants · 6</strong></summary>
+<summary><strong>Eight everyday workflows, three with practice files</strong></summary>
 
-| Source | When to use it |
+| Try this | What to expect |
 | --- | --- |
-| [ChatGPT Deep Research](https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt) | Ready to use. Scope a research report to selected sites and files. |
-| [Gemini Deep Research](https://gemini.google/overview/deep-research/) | Ready to use. Research across the web and selected documents. |
-| [Manus](https://manus.im/) | Ready to use. Turn collected material into a presentation draft. |
-| [Claude](https://claude.com/product/cowork) | Ready to use. Work from a copy and request a proposed plan first. |
-| [Notion Agents](https://www.notion.com/product/agents) | Workspace. Prepare recurring digests of scoped team material. |
-| [Coze](https://www.coze.com/) | Office assistant. Try an outline or presentation on public material. |
+| [Make a weekly digest from two snapshots](examples.en.md#brief) | 3 changes and 1 unresolved event |
+| [Resolve photo name collisions](examples.en.md#files) | A 12-photo rename preview |
+| [Which AI course fits three hours?](examples.en.md#course) | A sourced three-course shortlist |
+| [Find who actually needs my reply](examples.en.md#inbox) | Reply queue and drafts |
+| [Find a meeting slot across time zones](examples.en.md#calendar) | Local times and shortfalls |
+| [Draft a version-specific support reply](examples.en.md#support) | Version-specific reply |
+| [Turn source files into three slides](examples.en.md#pitch) | Three slides with citations |
+| [Check the full price of two nights](examples.en.md#trip) | Cost and cancellation table |
 
 </details>
 
-<details>
-<summary><strong>Team workflow builders · 4</strong></summary>
-
-| Source | When to use it |
-| --- | --- |
-| [Zapier Agents](https://zapier.com/agents) | Visual builder. Review allowed actions for each connected app. |
-| [Make AI Agents](https://www.make.com/ai-agents) | Visual builder. Add decisions to an existing flow and inspect each branch. |
-| [Microsoft Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) | Team builder. Connect knowledge and tools in a Microsoft environment. |
-| [Salesforce Agentforce](https://www.salesforce.com/agentforce/) | Business platform. Consider it for service work already in Salesforce. |
-
-</details>
-
-<details>
-<summary><strong>Deployable projects and developer references · 5</strong></summary>
-
-| Source | When to use it |
-| --- | --- |
-| [Dify](https://github.com/langgenius/dify) | Deployable. Build a knowledge retrieval and answer workflow. |
-| [Flowise](https://github.com/FlowiseAI/Flowise) | Deployable. Compare outputs from visually assembled flows. |
-| [n8n](https://github.com/n8n-io/n8n) | Deployable. Combine triggers, data transformation and human review. |
-| [Coze Studio](https://github.com/coze-dev/coze-studio) | Deployable. Build and debug agent workflows with a team to maintain the environment. |
-| [LangGraph interrupts](https://reference.langchain.com/python/langgraph/types/interrupt) | Developer reference. Pause for human input and test repeated execution separately. |
-
-</details>
+**[Browse workflows](examples.en.md)** · [Get all three kits](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent-kits.zip) · [Kit guide](kits/README.md#english)
 
 <a id="offline"></a>
 
-## <img src="assets/icons/sparkles.svg" width="26" height="26" alt=""> Agent brief builder
+## <img src="assets/icons/star.svg" width="26" height="26" alt=""> Take this issue with you
 
-[Download offline · HTML](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)
+**[Offline guide](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)**　Open the file and select English at the top. Read this issue, filter agents, copy exercises and check the digest CSV offline. External links require internet access.
 
-Save the HTML file and open it in your browser to search, try examples, switch languages and copy instructions. It assembles text locally without calling a model. External links need internet access. Remove sensitive information before pasting into an assistant.
+[![AI Agent Weekly](assets/preview-en.png)](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)
 
-[![Agent brief builder](assets/preview-en.png)](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)
+Star the directory for your next search. Choose Watch → Custom → Releases for release notifications.
 
-## <img src="assets/icons/star.svg" width="26" height="26" alt=""> Want to use this again?
-
-Star the briefs to review scope and limits before delegating your next task. Follow [@crazycodeboy](https://github.com/crazycodeboy) for more worked examples.
-
-**More in this series**　[Choose AI tools](https://github.com/crazycodeboy/awesome-ai/blob/main/README.en.md) · [Reuse skills](https://github.com/crazycodeboy/awesome-skill/blob/main/README.en.md)
-
-Found a case where an assistant gets it wrong? [Suggest an example](https://github.com/crazycodeboy/awesome-agent/issues/new/choose) with anonymized input, expected output and supporting evidence.
+[@crazycodeboy](https://github.com/crazycodeboy) · [Suggest an agent](https://github.com/crazycodeboy/awesome-agent/issues/new/choose) · [AI tools](https://github.com/crazycodeboy/awesome-ai/blob/main/README.en.md) · [Reusable skills](https://github.com/crazycodeboy/awesome-skill/blob/main/README.en.md)
 
 <details>
-<summary><strong>Selection and review notes · 2026-12-13</strong></summary>
+<summary><strong>How I choose and test</strong></summary>
 
-Each entry needs a job, a source and a checkable outcome. These are fictional exercises with original reference answers. We reviewed links or source files. External products were not all tested hands-on. Regions, account requirements, prices and features vary.
+I prioritize changes that affect a choice, a setting or a subscription. The scheduling guide uses official documentation. I didn’t run a shutdown test. Hands-on evidence covers two terminal clients and one set of fictional Chinese notices. Coze Global is included only to distinguish the sites.
 
 </details>
 
-[Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · [Icon credits](assets/icons/NOTICE.md)
+2026-12-13 · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · [Credits](assets/icons/NOTICE.md)

@@ -1,0 +1,60 @@
+{
+  "platform": "Windows",
+  "inputs": {
+    "01-harbor.txt": "a74f07a4a820aac2a7cb35f616421ac44408c03a3be85b97103d1e46444d9b7d",
+    "02-studio.txt": "7ab94970b108fbae172c7542b350cae4bb5711ac95cc975d398461636e025f94",
+    "03-guide.txt": "32c9d19aa0cced31bc072e403e2869929910bba705a2736b1241eb58c83b6f16"
+  },
+  "runs": [
+    {
+      "tool": "claude",
+      "version": "2.1.335 (Claude Code)",
+      "mode": "files",
+      "day": "2026-12-13",
+      "prompt": "48eaa9a4debf5a3d2588af93ae2a52eb6fc97b34bb3dd0e3707c64a41e49e78e",
+      "output": "runs/files-claude.txt",
+      "sha256": "011a2ab29906a77ac5109153deb91eacbfbb2fbb4921990738a35fca31d6e5e3",
+      "seconds": 16.8
+    },
+    {
+      "tool": "codex",
+      "version": "codex-cli 0.164.0",
+      "mode": "files",
+      "day": "2026-12-13",
+      "prompt": "48eaa9a4debf5a3d2588af93ae2a52eb6fc97b34bb3dd0e3707c64a41e49e78e",
+      "output": "runs/files-codex.txt",
+      "sha256": "35f2eb1e2d439dd7d4f470abb9e94d0d26e81ef2238e974e57f0d6549f81f7d4",
+      "seconds": 17.2
+    },
+    {
+      "tool": "codex",
+      "version": "codex-cli 0.164.0",
+      "mode": "files",
+      "day": "2026-12-13",
+      "prompt": "48eaa9a4debf5a3d2588af93ae2a52eb6fc97b34bb3dd0e3707c64a41e49e78e",
+      "output": "runs/files-codex-retry.txt",
+      "sha256": "957c2e7253e4d16a99b23ff80aa47c9632dc35bb2274815c1295bbc7a22cac6a",
+      "seconds": 19.7
+    },
+    {
+      "tool": "claude",
+      "version": "2.1.335 (Claude Code)",
+      "mode": "paste",
+      "day": "2026-12-13",
+      "prompt": "c0b394f246680c6bd7e54536f47d031bbc17c55472a2691f583de72df3ad7d68",
+      "output": "runs/paste-claude.txt",
+      "sha256": "39c86036443515bf09afc5c236794bcb480a1c49b97767c36ff7c96b69dc0e92",
+      "seconds": 17.8
+    },
+    {
+      "tool": "codex",
+      "version": "codex-cli 0.164.0",
+      "mode": "paste",
+      "day": "2026-12-13",
+      "prompt": "c0b394f246680c6bd7e54536f47d031bbc17c55472a2691f583de72df3ad7d68",
+      "output": "runs/paste-codex.txt",
+      "sha256": "d820cb9643a6a86f87f72f357cedbff0b3025586aa24c9282bcc6900ab1d8f8b",
+      "seconds": 20.9
+    }
+  ]
+}

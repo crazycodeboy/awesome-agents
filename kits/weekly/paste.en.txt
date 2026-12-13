@@ -1,0 +1,32 @@
+Use only the material below. No tools or browsing.
+Prepare a June 8 change sheet for newcomers to the island weekend. Compare both snapshots by event ID. Prefer primary sources, flag contradictory reposts, and ignore rewording. Flag missing events separately for verification.
+Return CSV only. Use the exact header id,status,before,after,scope,evidence,note
+Use one row per substantive change or unresolved event. Use changed, corrected, new or unknown as status. Specify who is affected, use HH:MM times, and cite source line IDs such as X1+Y2 in evidence.
+
+01-harbor.txt
+青屿周末 · 港口服务站 | Harbor desk · Primary source
+2026-06-01 snapshot
+H1 [FERRY] 周六所有乘客 09:00 在东门集合。All Saturday passengers meet at the East Gate at 09:00.
+H2 [BIKE] 周日骑行从北广场出发。Sunday cycling starts in North Square.
+2026-06-08 snapshot
+H3 [FERRY] 仅志愿者改为 11:00 在东门集合，普通乘客仍为 09:00。Only volunteers now meet at 11:00. Regular passengers still meet at 09:00. East Gate for both.
+H4 [BIKE] 北广场 · 周日骑行起点。North Square is the starting point for Sunday cycling.
+
+02-studio.txt
+青屿周末 · 工坊 | Studio · Primary source
+2026-06-01 snapshot
+S1 [PRINT] 版画体验上限 40 人。Print workshop capacity is 40.
+S2 [FILM] 周六 19:30 露天电影。Outdoor screening Saturday at 19:30.
+2026-06-08 snapshot
+S3 [PRINT] 勘误，报名上限应为 24 人。Correction. The capacity is 24.
+S4 [WALK] 新增周日 14:00 建筑导览，南门见。New architecture walk Sunday at 14:00, South Gate.
+
+03-guide.txt
+青屿周末 · 社区转载栏 | Community guide · Secondary source
+2026-06-01 snapshot
+G1 [FERRY] 转引港口，周六 09:00 东门见。Via the harbor desk, meet Saturday at 09:00 by the East Gate.
+G2 [PRINT] 转引工坊，40 个名额。Via the studio, 40 places.
+2026-06-08 snapshot
+G3 [FERRY] 标题「周六全员改到 11:00」，转引 H3。Headline “Everyone moves to 11:00 Saturday” citing H3.
+G4 [PRINT] 转引 S3，24 个名额。Via S3, 24 places.
+G5 [WALK] 转引 S4，周日 14:00 南门见。Via S4, meet on Sunday at 14:00 by the South Gate.

@@ -1,16 +1,19 @@
 ---
-name: "改进案例或修正链接 / Improve an example or link"
-about: "描述一个实际任务和可检查的结果 / Include a task and a checkable outcome"
+name: "复现或纠错 / Report a run or a correction"
+about: "请给出可重复的步骤和成品片段 / Include steps and output evidence"
 ---
 
-请使用虚构的例子。不要粘贴私人材料、工作区链接、密钥或个人信息。
+仅用脱敏或虚构资料。请勿提交密钥、私人链接或个人信息。
+Only share sanitized or fictional data. No secrets, private links or personal data.
 
-Use a fictional example. Keep private documents, workspace links, keys and personal details out of this public issue.
+### 任务和环境 / Task and environment
 
-### 任务或失效链接 / Task or broken link
+产品、版本、日期、输入方式、所需权限 / Product, version, date, input mode, permissions
 
-### 可复现的简短例子 / Small example
+### 输入和实际步骤 / Shareable input and steps
 
-### 应该看到什么 / Expected outcome
+### 实际成品、出错处和手动修改 / Observed output, failure and manual fixes
 
-### 可核对的来源与利益关系 / Source and any affiliation
+### 预期结果和复查依据 / Expected result and how to verify it
+
+### 利益关系和材料来源 / Affiliation and sources

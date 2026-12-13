@@ -1,0 +1,4 @@
+Read only 01-harbor.txt, 02-studio.txt and 03-guide.txt in input. Do not browse or modify files.
+Prepare a June 8 change sheet for newcomers to the island weekend. Compare both snapshots by event ID. Prefer primary sources, flag contradictory reposts, and ignore rewording. Flag missing events separately for verification.
+Return CSV only. Use the exact header id,status,before,after,scope,evidence,note
+Use one row per substantive change or unresolved event. Use changed, corrected, new or unknown as status. Specify who is affected, use HH:MM times, and cite source line IDs such as X1+Y2 in evidence.

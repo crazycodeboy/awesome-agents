@@ -1,0 +1,4 @@
+Read only the three public course pages below. I have three hours TOTAL this week and want to finish an introductory AI course. Check total duration, level and prerequisites. Label each by duration as fits, too long or uncertain. Return a table with the page, estimate, check date and reasoning. Distinguish weekly effort from total time. Flag inaccessible pages. Do not sign in, enroll or start a trial.
+https://www.skills.google/course_templates/536?locale=en
+https://grow.google/ai-essentials/
+https://www.coursera.org/learn/ai-for-everyone
