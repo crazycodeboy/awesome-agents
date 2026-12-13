@@ -72,55 +72,158 @@ const html = read('src/app.html')
 assert(!/@@[A-Z]+@@/.test(html))
 write('dist/'+slug+'.html',html)
 
+const edition = {
+  symbol: "rocket",
+  demo: "trip",
+  lead: ["让智能体跑腿，先说好在哪停。","Delegate the legwork. Decide where the agent must stop."],
+  browse: ["按场景选任务单","Choose a brief"],
+  summary: (n,r) => [n+' 份可复制的任务单，'+r+' 个产品与平台。每份都写清能看什么、交什么、在哪一步停。',n+' briefs and '+r+' tools. Each brief sets sources, a deliverable and a stopping point.'],
+  title: ["每晚便宜 40 元，住两晚反而更贵？","Can the cheaper room cost more for two nights?"],
+  invite: ["如果智能体只按每晚房价排序，它可能替你选错。试试这笔账。","A nightly rate can hide the real cost. Give an agent this comparison."],
+  trial: ["住两晚，以下均含税。\n甲每晚 380 元，\n另收清洁费 100 元一次。\n乙每晚 420 元，无加收。\n只比较总价，不预订。","Two nights. Tax included.\nA costs ¥380 per night,\nplus ¥100 cleaning once.\nB costs ¥420 a night.\nNo extra fees for B.\nCompare. Do not book."],
+  reveal: ["算清总价，再看智能体应该停在哪一步","Reveal the totals and the stopping point"],
+  result: ["**乙便宜 20 元。** 甲是 380 × 2 + 100 = 860 元。乙是 420 × 2 = 840 元。\n\n**到此停下。** 取消条款未知。把价格和待核实项交给你，不联系房东、锁房或付款。","**B saves ¥20.** A is 380 × 2 + 100 = ¥860. B is 420 × 2 = ¥840.\n\n**Stop here.** Cancellation terms are missing. Return the comparison and the open question. Do not contact a host, reserve or pay."],
+  full: ["复制完整的住宿比较任务单","Get the full comparison brief"],
+  tip: ["先用虚构资料演练。文字约定无法代替权限控制，请在实际产品中单独设置读写权限。","Rehearse with fictional data. Written instructions cannot enforce permissions. Set real limits in your tool."],
+  keep: ["点 Star 收藏这些任务单，下次委托智能体前检查它能看到什么、必须在哪一步停。","Star the briefs to review scope and limits before delegating your next task."]
+}
+const library = [
+  {
+    "name": [
+      "直接使用的助手",
+      "Ready-to-use assistants"
+    ],
+    "refs": [
+      "research",
+      "gemini",
+      "manus",
+      "claude",
+      "notion",
+      "coze"
+    ]
+  },
+  {
+    "name": [
+      "搭建团队流程",
+      "Team workflow builders"
+    ],
+    "refs": [
+      "zapier",
+      "make",
+      "studio",
+      "salesforce"
+    ]
+  },
+  {
+    "name": [
+      "部署项目与开发参考",
+      "Deployable projects and developer references"
+    ],
+    "refs": [
+      "dify",
+      "flowise",
+      "n8n",
+      "cozestudio",
+      "langgraph"
+    ]
+  }
+]
+
+const profile = home.slice(0, -1)
+const collection = {
+  ai: ['选 AI 工具','Choose AI tools'],
+  skill: ['复用技能','Reuse skills'],
+  agent: ['委托智能体','Delegate tasks']
+}
+const sectionIcon = name => '<img src="assets/icons/'+name+'.svg" width="26" height="26" alt="">'
+const htmlLink = (name, href) => '<a href="'+href+'">'+name+'</a>'
+const badge = (name, alt, href) => htmlLink('<img src="assets/icons/'+name+'.svg" alt="'+alt+'">',href)
+const centered = s => '<p align="center">'+s+'</p>'
+const pane = (label, body) => ['<details>','<summary><strong>'+label+'</strong></summary>','',body,'','</details>'].join('\n')
+const anchor = name => '<a id="'+name+'"></a>'
+const table = (cols, rows) => [cols,cols.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n')
+
 for (const l of [0,1]) {
   const t = (zh,en) => l ? en : zh
-  const go = (c,i) => inline(number(i)+' · '+c.title[l],guide(l)+'#'+c.id)
-  const lang = t('[English](README.en.md) · 简体中文','English · [简体中文](README.md)')
   const get = inline(t('下载离线版','Download offline')+' · HTML',asset)
-  const pack = inline(t('下载技能包','Download skills')+' · ZIP',repo+'/releases/latest/download/everyday-skills.zip')
-  const exampleLink = inline(t('全部示例与指令','Examples and instructions'),guide(l))
-  const what = skill ? t('外部技能','external skills') : agent ? t('产品与搭建工具','products and builders') : t('工具与功能入口','tool and feature links')
-  const count = t(cards.length+(skill?' 个原创技能':agent?' 份任务单':' 个日常任务')+' · '+resources.length+' 个'+what,
-    cards.length+(skill?' original skills':agent?' delegation briefs':' everyday tasks')+' · '+resources.length+' '+what)
-  const brief = skill ?
-    t('技能是写给 AI 的一套可重复使用的步骤。直接粘贴指令就能试。支持 [Agent Skills](https://agentskills.io/specification) 的助手还可以读取整个技能文件夹。',
-      'A skill is a set of instructions you can reuse. Paste the text into a chat, or use the complete folder with an assistant that supports [Agent Skills](https://agentskills.io/specification).') :
-    agent ? t('一步就能答完的问题，先用普通对话。要查多处资料、按结果决定下一步时，再考虑智能体。下面的任务单默认只读你粘贴的材料。','Start with chat for a single question. Consider an agent when the next step depends on what it finds. Each brief starts with pasted material only.') :
-    t('先用你已有的聊天助手跑一遍示例。需要转写、读表或做图时，再选对应工具。部分链接是帮助页或专用编辑器，可按提示词的要求检查成品。','Try a sample in your usual chat assistant. Choose a specialist tool for transcription, spreadsheets or design. Some links are guides or dedicated editors. Use the prompt as a checklist for their output.')
-  const cta = t('如果你会再用这份手册，可以点 **Star** 收藏。关注 [@crazycodeboy](https://github.com/crazycodeboy)，查看下一批实用案例。','Star this guide to find it again. Follow [@crazycodeboy](https://github.com/crazycodeboy) for more worked examples.')
-  const nav = [
-    ['ai',t('选 AI 工具','Pick AI tools')],['skill',t('复用 Skill','Reuse a skill')],['agent',t('交给 Agent','Delegate to an agent')]
-  ].filter(([k])=>k!==key).map(([k,n])=>inline(n,home+'awesome-'+k+(l?'/blob/main/README.en.md':''))).join(' · ')
-  const readme = [
-    '# '+title+' · '+book.file[l],
-    lang+'　｜　'+exampleLink+'　｜　'+get+(skill?'　｜　'+pack:''),
-    '**'+book.summary[l]+'**',
-    count+' · '+t('最近核对 ','Reviewed ')+book.reviewed,
-    '## '+t('先试一个例子','Try one example'),
-    t('将下面整段复制到常用的 AI 对话框。','Copy the entire block into a chat assistant.'),
-    fence(demo(cards[0],l)),
-    '**'+t('核对答案','Check the answer')+'**　'+cards[0].check[l],
-    '## '+t('按任务选','Choose a task'),brief,
-    [t('| 点开看完整例子 | 参考入口 | 留意这些错误 |','| Open a worked example | Starting points | Watch out for |'),'| --- | --- | --- |',
-      ...cards.map((c,i)=>'| '+go(c,i)+' | '+(skill?inline('SKILL.md','skills/'+c.id+'/SKILL.md')+' · ':'')+c.links.map(id=>inline(resource(id).name.split(' · ').at(-1),resource(id).url)).join(' · ')+' | '+c.mistake[l]+' |')].join('\n'),
-    '## '+book.file[l],
-    inline(t('下载 '+slug+'.html','Download '+slug+'.html'),asset)+t('，保存后用浏览器打开。可以搜索、切换语言、替换示例并复制文字。工具在本地运行，不调用模型。打开外部链接或把内容发给助手时，请先检查资料能否分享。',
-      ' and open the saved file in a browser. Search, switch languages, replace sample input and copy the text. This local tool makes no model calls. Check what you can share before following a link or sending content to an assistant.'),
-    skill ? t('下载 [技能合集]('+repo+'/releases/latest/download/everyday-skills.zip)，解压后按客户端说明选择需要的文件夹。每项都含 SKILL.md，全包无执行脚本。单独下载 SKILL.md 时，请保存在与文件头 name 相同的目录。','Download the [skill pack]('+repo+'/releases/latest/download/everyday-skills.zip), unzip it and select a skill folder following your client’s instructions. The pack contains no executable scripts. Save any standalone SKILL.md under its frontmatter name.') :
-    agent ? t('离线版可以更换资料范围。文字约定不能代替真实的权限控制。试用时关闭写入、发送和付款权限，用副本核对第一轮结果。','Change the source scope in the offline edition. Written instructions cannot enforce permissions. Disable write, send and payment capabilities and check the first run on copies.') : '',
-    inline('!['+book.file[l]+'](assets/preview-'+t('zh','en')+'.png)',asset),
-    '## '+t('怎么挑选','How to choose'),
-    skill ? t('下面是独立项目的技能源文件，链接锁定在核对过的版本，没有打进下载包。先看文件及其引用的脚本、所需权限和许可，再决定是否使用。','These are separate projects linked at a reviewed revision and excluded from the download. Inspect the skill, referenced scripts, permissions and license before use.') :
-      agent ? t('直接用的助手适合先试一次。搭建平台适合已经跑通、需要反复执行的流程。可部署项目还需要技术维护。','Use a ready-made assistant for an initial trial. Builders suit repeatable workflows you already understand. Deployable projects need technical maintenance.') :
-      t('从手上的材料和想要的成品出发。表中的建议是选用线索，任务里的示例可以拿来验收。','Start with the material you have and the output you want. The suggestions below pair with the checks in each example.'),
-    [t('| 入口 | 适用情况与注意事项 |','| Resource | When to use it |'),'| --- | --- |',...resources.map(r=>'| '+inline(r.name,r.url)+' | '+r.use[l]+' |')].join('\n'),
-    '## '+t('核对与反馈','Checks and feedback'),
-    t('按具体任务、可查来源和可检查的结果收录。已核对链接或源文件。示例是虚构的教学材料，参考结果由本项目编写。没有逐一实测所有外部产品，功能、地区、费用与账号条件以各服务为准。',
-      'Entries need a specific job, a source and a way to check the result. Links or source files were reviewed. The fictional examples and reference answers are original teaching material. External products were not all tested hands-on. Features, regions, pricing and account requirements vary.'),
-    t('发现过期入口或有更好的例子？请[提交线索]('+repo+'/issues/new/choose)，只用虚构或脱敏材料。','Found a stale link or a better example? [Send a suggestion]('+repo+'/issues/new/choose) using synthetic or anonymized input.'),
-    cta,nav+' · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)'
+  const packURL = repo+'/releases/latest/download/everyday-skills.zip'
+  const pack = inline(t('下载技能包','Download skills')+' · ZIP',packURL)
+  const guideURL = guide(l)
+  const linkedTask = c => inline(c.title[l],guideURL+'#'+c.id)
+  const fileLink = c => inline('SKILL.md','skills/'+c.id+'/SKILL.md')
+  const link = r => inline(r.name,r.url)
+  const other = Object.entries(collection).filter(([id])=>id!==key).map(([id,label])=>inline(label[l],home+'awesome-'+id+(l?'/blob/main/README.en.md':'')))
+  const demoCard = cards.find(c=>c.id===edition.demo)
+  assert(demoCard,'Missing featured example')
+  const shortcut = inline(edition.full[l],guideURL+'#'+demoCard.id)
+  const jump = [
+    htmlLink('<strong>'+t(skill?'选技能':agent?'选任务':'选工具',skill?'Skills':agent?'Briefs':'Tools')+'</strong>','#tasks'),
+    htmlLink(skill?t('技能包','Skill pack'):t('离线版','Offline'),skill?packURL:asset),
+    htmlLink(t(cards.length+' 个示例',cards.length+' examples'),guideURL),
+    htmlLink(t('English','简体中文'),filename(1-l))
   ]
-  write(filename(l), readme.filter(Boolean).join('\n\n'))
+  const readme = [
+    '<h1 align="center"><img src="assets/cover.webp" width="100%" alt="'+title+' · '+book.file[l]+'"></h1>',
+    centered([badge('awesome','Awesome','https://awesome.re'),
+        badge('download',skill?'Skill pack · ZIP':'Offline · HTML',skill?packURL:asset),
+        badge('author','Follow crazycodeboy on GitHub',profile)].join(' &nbsp; ')),
+    centered('<strong>'+edition.lead[l]+'</strong>'),
+    centered(jump.join(' &nbsp;·&nbsp; ')),
+    '## '+sectionIcon('bullseye')+' '+edition.title[l],
+    edition.invite[l],
+    fence(edition.trial[l]),
+    pane(edition.reveal[l],edition.result[l]+'\n\n'+shortcut+(skill?' · '+fileLink(demoCard):'')),
+    anchor('tasks'),
+    '## '+sectionIcon(edition.symbol)+' '+edition.browse[l],
+    edition.summary(cards.length,resources.length)[l]
+  ]
+  const groups = [...new Set(cards.map(c=>c.category[l]))]
+  const topicID = category => 'group-'+cards.find(c=>c.category[l]===category).id
+  readme.push(groups.map(group=>inline(group,'#'+topicID(group))).join(' · ')+' · '+inline(t('离线版','Offline edition'),'#offline'))
+  if(agent) readme.push('> '+edition.tip[l])
+  for (const group of groups) {
+    const entries=cards.filter(c=>c.category[l]===group)
+    readme.push(anchor(topicID(group))+'\n\n### '+group)
+    if(skill) {
+      readme.push(table([t('点开试用','Try it'),t('你会得到什么','What you get')],
+        entries.map(c=>[linkedTask(c)+' · '+fileLink(c),edition.outcomes[c.id]?.[l] || c.description[l]])))
+    } else if(agent) {
+      readme.push(table([t('点开任务单','Open a brief'),t('交付到哪一步','Stopping point')],
+        entries.map(c=>[linkedTask(c),c.stop[l]])))
+    } else {
+      for(const c of entries) {
+        const choices=c.links.map(id=>resource(id)).map(r=>'- '+link(r)+'　'+r.use[l])
+        readme.push('**'+linkedTask(c)+'**\n\n'+choices.join('\n'))
+      }
+    }
+  }
+  if(skill || agent) {
+    readme.push('## '+sectionIcon('open_book')+' '+(skill?t('外部技能精选','Selected external skills'):t('选产品，还是自己搭？','Ready to use or build your own?')),
+      skill?t('下列技能链接固定到核对过的版本，不在下载包内。使用前先看依赖、脚本、账号权限和许可。','Links point to reviewed revisions. External skills are excluded from the ZIP. Inspect dependencies, scripts, permissions and licenses before use.'):
+      t('偶尔用一次，先看现成助手。团队需要反复执行的流程，再比较搭建工具和部署要求。','For a one-off task, start with an assistant. Compare builders and deployment needs for repeated team workflows.'))
+    for(const group of library) {
+      const rows=group.refs.map(id=>{const r=resource(id); return [link(r),r.use[l]]})
+      readme.push(pane(group.name[l]+' · '+rows.length,table([t('入口','Source'),t('适用情况与注意事项','When to use it')],rows)))
+    }
+    assert.deepEqual(library.flatMap(g=>g.refs).sort(),resources.map(r=>r.id).sort())
+  }
+  readme.push(
+    anchor('offline'),
+    '## '+sectionIcon('sparkles')+' '+book.file[l],
+    get+(skill?' · '+pack:''),
+    t('保存 HTML 后用浏览器打开，即可搜索、填入示例、切换语言、复制指令。页面在本地组合文字，不调用模型。打开外部链接需要联网。向助手粘贴内容前，请先移除隐私信息。',
+      'Save the HTML file and open it in your browser to search, try examples, switch languages and copy instructions. It assembles text locally without calling a model. External links need internet access. Remove sensitive information before pasting into an assistant.'),
+    agent?'':edition.tip[l],
+    inline('!['+book.file[l]+'](assets/preview-'+t('zh','en')+'.png)',asset),
+    '## '+sectionIcon('star')+' '+t('值得下次再用吗？','Want to use this again?'),
+    edition.keep[l]+' '+t('关注 [@crazycodeboy]('+profile+')，可以看到这个系列的新案例。','Follow [@crazycodeboy]('+profile+') for more worked examples.'),
+    '**'+t('同系列','More in this series')+'**　'+other.join(' · '),
+    t('有让 AI 答错的好例子？[提交一道题]('+repo+'/issues/new/choose)，带上脱敏输入、期望结果和判断依据。','Found a case where an assistant gets it wrong? [Suggest an example]('+repo+'/issues/new/choose) with anonymized input, expected output and supporting evidence.'),
+    pane(t('收录标准和核对范围','Selection and review notes')+' · '+book.reviewed,
+      t('每项都要有具体任务、可追溯的来源和能核对的结果。题目是虚构的教学示例，答案由本项目编写。已核对链接或源文件，没有逐一实测全部产品。地区、账号、费用和功能限制请以各服务为准。','Each entry needs a job, a source and a checkable outcome. These are fictional exercises with original reference answers. We reviewed links or source files. External products were not all tested hands-on. Regions, account requirements, prices and features vary.')),
+    '[Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · ['+t('图标来源','Icon credits')+'](assets/icons/NOTICE.md)'
+  )
+  write(filename(l),readme.filter(Boolean).join('\n\n'))
 
   const pages = [
     '# '+title+' · '+t('可复制示例','Worked examples'),
