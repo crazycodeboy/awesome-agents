@@ -1,0 +1,19 @@
+{
+  "case": "missing-inbox",
+  "targetTime": "2026-12-13T22:28:47.4837935+08:00",
+  "started": "2026-12-13T22:28:47.4962518+08:00",
+  "client": "2.1.335 (Claude Code)",
+  "toolCalls": [
+    "Read"
+  ],
+  "agentSeconds": 5.5,
+  "agentExit": 0,
+  "answer": "2026-12-13,88 三天合计123件",
+  "lastRow": "2026-12-13,88",
+  "expectedSum": 123,
+  "readVerified": true,
+  "delivery": "DirectoryNotFoundException",
+  "fileArrived": false,
+  "identical": false,
+  "checked": "2026-12-13T22:28:53.0135162+08:00"
+}

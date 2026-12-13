@@ -1,33 +1,39 @@
-<h1 align="center"><img src="assets/cover.webp" width="100%" alt="Awesome Agent · AI 智能体发现周刊"></h1>
+<h1 align="center"><img src="assets/banner.png" width="100%" alt="Awesome Agent · AI 智能体发现周刊"></h1>
 
-<p align="center"><a href="https://awesome.re"><img src="assets/icons/awesome.svg" alt="Awesome"></a> &nbsp; <a href="https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html"><img src="assets/icons/download.svg" alt="Offline HTML"></a> &nbsp; <a href="https://github.com/crazycodeboy"><img src="assets/icons/author.svg" alt="Follow crazycodeboy on GitHub"></a></p>
+<p align="center"><a href="https://awesome.re"><img src="assets/icons/awesome.svg" alt="Awesome"></a> &nbsp; <a href="https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html"><img src="assets/icons/download.svg" alt="Offline HTML"></a> &nbsp; <a href="https://github.com/crazycodeboy"><img src="assets/icons/author.svg" alt="Follow crazycodeboy on GitHub"></a> &nbsp; <a href="README.en.md">English</a></p>
 
-<p align="center"><strong>发现值得用的 AI 智能体</strong>　<a href="README.en.md">English</a></p>
+<p align="center"><a href="field/receipt/README.md">实测</a> · <a href="#agents">找助手</a> · <a href="weekly/001.md">周刊</a> · <a href="updates.md">更新</a> · <a href="answers.md">问答</a></p>
 
-<p align="center"><a href="weekly/001.md">周刊</a> · <a href="#agents">找 Agent</a> · <a href="updates.md">新功能</a> · <a href="#tasks">用法</a> · <a href="answers.md">问答</a></p>
+## <img src="assets/icons/bullseye.svg" width="26" height="26" alt=""> 简报没收到。先别急着重跑。
 
-[![关了电脑，明早 8 点的简报还会来吗？](assets/issue-001.svg)](weekly/001.md)
+我让 Claude Code 读三次销售表。一次正常，一次故意不放表，最后一次不建收件文件夹。**三次命令都正常结束，只有第一份到了。**
 
-**表在桌面上，电脑开一整夜也没用。** WorkBuddy 云端任务读不到本机文件。换成本地任务，电脑和客户端都得开着。只查公开网页可以关机，但云端任务没法直接把简报推到企业微信。
+| 本机试验 | 助手交回什么 | 收件夹 |
+| --- | --- | --- |
+| [正常](field/receipt/normal.json) | 末行 51，合计 86 | 收到，逐字一致 |
+| [缺表](field/receipt/missing-file.json) | 未读到 sales.csv | 我让脚本停止投递 |
+| [缺收件夹](field/receipt/missing-inbox.json) | 末行 88，合计 123 | 写入失败 |
 
-**[第 001 期 · 能关机吗？](weekly/001.md)** · [样表练习](weekly/001.md#dry-run) · [目录](weekly/README.md)
+我先查任务有没有启动，再看读表记录。我要求它抄出末行。**没抄，先分清是没读到还是回答里省了。末行和总数都对，再查投递记录。**
 
-## <img src="assets/icons/sparkles.svg" width="26" height="26" alt=""> 本周还有这几件事
+**[看三次运行和原始回答](field/receipt/README.md)** · [切换三次收件结果](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)
 
-- **12/11**　[扣子改名了，哪些链接要换？](updates.md#bookmark)
-- **12/10**　[Claude Duet 取消候补名单，值得接入邮箱吗？](updates.md#duet-launch)
-- **12/10**　[WorkBuddy 修了一个锁屏后仍会运行的问题](updates.md#lock)
-- **12/09**　[WorkBuddy 写方案时，怎么岔开问一句？](updates.md#aside)
+> 这是我在开机状态下做的两个故障试验和一次正常对照。脚本负责计时与本地投递，Claude Code 只读文件。没有给群聊发消息，也没测试关机或厂商的定时服务。
 
 <a id="agents"></a>
 
-## <img src="assets/icons/rocket.svg" width="26" height="26" alt=""> 发现 Agent
+## <img src="assets/icons/rocket.svg" width="26" height="26" alt=""> 找一个适合明早的助手
 
-**下周要交一份 PPT，我会先试一页。** 还在想讲什么，先用 Kimi 理提纲。图表得留给同事改，先让灵犀做最复杂的那页，导出来改个数字，看图能不能跟着变。 [看这两款怎么选](answers.md#slides)
+**选了 WorkBuddy 云端任务，开着电脑也读不到桌面上的表。** 换成本地任务，电脑和客户端都得开着。只查公开网页可以关机，但云端任务没法直接把简报推到企业微信。
 
-点产品名，查用法、费用和地区限制。
+**[第 001 期 · 能关机吗？](weekly/001.md)** · [样表练习](weekly/001.md#dry-run) · [周刊目录](weekly/README.md)
 
-| 手头的事 | 可以先看 |
+关机条件按官方文档整理。我们没关机实测。
+
+<details>
+<summary><strong>换件事试试 · 15 个入口</strong></summary>
+
+| 手头的事 | 先看这几款 |
 | --- | --- |
 | 想让它每天早上准时交一份简报 | [腾讯 WorkBuddy](agents.md#workbuddy) · [Claude (Cowork)](agents.md#claude) |
 | 把材料做成三页演示，交给同事修改 | [Kimi Agent](agents.md#kimi) · [WPS 灵犀专业版](agents.md#wps) · [Manus](agents.md#manus) |
@@ -37,17 +43,25 @@
 | 习惯在终端里批量读文件 | [Claude Code](agents.md#claudecode) · [Codex CLI](agents.md#codex) |
 | 自己部署，接到聊天工具或研究环境 | [OpenClaw](agents.md#openclaw) · [DeerFlow](agents.md#deerflow) |
 
-**[浏览全部 15 个条目](agents.md)** · [搭建工具与开发参考](agents.md#build)
+</details>
 
-## <img src="assets/icons/bullseye.svg" width="26" height="26" alt=""> 选型答疑和入门
+[查费用、地区与限制](agents.md) · [开发参考](agents.md#build) · [任务显示完成，为什么群里没有早报？](answers.md#delivered)
 
-- [三页汇报，Kimi 和 WPS 灵犀怎么选？](answers.md#slides)
-- [查两家酒店的价格，值得开深度研究吗？](answers.md#research-pick)
-- [做一期周报，Agent、Skill 和连接器各管哪件事？](answers.md#three-parts)
-- [记得我的格式，为什么还会用错上周的数字？](answers.md#memory)
-- [任务显示完成，为什么群里没有早报？](answers.md#delivered)
+## <img src="assets/icons/sparkles.svg" width="26" height="26" alt=""> 本周我会改的两个设置
 
-[把你的问题写在这里](https://github.com/crazycodeboy/awesome-agent/issues/new?template=question.md)。说说手头有什么、想交出什么、卡在哪一步。
+- **12/11**　[扣子改名了，哪些链接要换？](updates.md#bookmark)
+  先改个人版书签，再找回一份旧稿。已部署的服务别跟着改地址。
+
+- **12/10**　[Claude Duet 取消候补名单，值得接入邮箱吗？](updates.md#duet-launch)
+  先看账号地区和连着哪个邮箱。只读公开新闻，我不会接工作邮箱。
+
+<details>
+<summary><strong>另外两条 · WorkBuddy</strong></summary>
+
+- **12/10**　[WorkBuddy 修了一个锁屏后仍会运行的问题](updates.md#lock)
+- **12/09**　[WorkBuddy 写方案时，怎么岔开问一句？](updates.md#aside)
+
+</details>
 
 <a id="tasks"></a>
 <a id="group-trip"></a>
@@ -55,16 +69,16 @@
 <a id="group-brief"></a>
 <a id="group-course"></a>
 
-## <img src="assets/icons/open_book.svg" width="26" height="26" alt=""> 使用手记
+## <img src="assets/icons/open_book.svg" width="26" height="26" alt=""> 上一次，我把同一份材料喂了两遍
 
 **三份模拟公告，两款助手都找出了三处变化。换成读文件，麻烦来了。**
 
 Claude Code 交回的表格要删掉首尾两行才能导入。Codex CLI 在这台 Windows 电脑上两次没读到原文。再遇到一堆附件，我会先让助手从每份文件里各摘一句。少读一份，当场就能发现。
 
-[看五份原始回答和测试条件](comparison.md) · [复制同一份模拟材料](kits/weekly/paste.txt)
+[五份原始回答](comparison.md) · [模拟材料](kits/weekly/paste.txt)
 
 <details>
-<summary><strong>展开 8 种日常用法，前 3 项有练习文件</strong></summary>
+<summary><strong>展开 8 个练习，前 3 个附材料</strong></summary>
 
 | 想试的事 | 会得到什么 |
 | --- | --- |
@@ -79,25 +93,16 @@ Claude Code 交回的表格要删掉首尾两行才能导入。Codex CLI 在这�
 
 </details>
 
-**[看所有用法](examples.md)** · [下载三个任务包](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent-kits.zip) · [案例包说明](kits/README.md)
+[看所有用法](examples.md) · [下载三个任务包](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent-kits.zip) · [案例包说明](kits/README.md)
 
 <a id="offline"></a>
 
-## <img src="assets/icons/star.svg" width="26" height="26" alt=""> 把这一期带走
+## <img src="assets/icons/star.svg" width="26" height="26" alt=""> 下一期追什么？
 
-**[离线手册](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)**　保存 HTML，浏览器打开就能读本期、筛选助手、复制练习，还能核对周报表格。查原文或使用在线助手时再联网。
+[把你的问题写在这里](https://github.com/crazycodeboy/awesome-agent/issues/new?template=question.md)。写下你看到的最后一条运行记录。记得抹去地址、姓名和账号。
 
-[![AI 智能体发现周刊](assets/preview-zh.png)](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html)
+[离线手册](https://github.com/crazycodeboy/awesome-agent/releases/latest/download/awesome-agent.html) · [每期更新可以用 Watch → Custom → Releases 订阅](https://github.com/crazycodeboy/awesome-agent/releases)
 
-点 Star 收藏这份目录。想收到新版本通知，在 Watch 里选 Custom → Releases。
+[@crazycodeboy](https://github.com/crazycodeboy) · [选 AI 工具](https://github.com/crazycodeboy/awesome-ai) · [试办公技能](https://github.com/crazycodeboy/awesome-skill)
 
-[@crazycodeboy](https://github.com/crazycodeboy) · [推荐一个 Agent](https://github.com/crazycodeboy/awesome-agent/issues/new/choose) · [找 AI 工具](https://github.com/crazycodeboy/awesome-ai) · [找现成技能](https://github.com/crazycodeboy/awesome-skill)
-
-<details>
-<summary><strong>关于取舍和实测</strong></summary>
-
-我会优先写那些足以改变一次选择、一个设置或一笔订阅的变化。产品资料来自官方说明。关机安排没有做实机验证。动手记录只覆盖两款终端工具和一组中文模拟公告。国际版 Coze 只列出入口，方便跟国内版区分。
-
-</details>
-
-2026-12-13 · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · [图标来源](assets/icons/NOTICE.md)
+2026-12-13 · [投稿](CONTRIBUTING.md) · [MIT](LICENSE) · [图标来源](assets/icons/NOTICE.md)

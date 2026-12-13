@@ -96,39 +96,44 @@ for(const l of [0,1]) {
   const art=x=>x.agents.map(ref).join(dots)
   const related=x=>[art(x),x.task&&task(tasks.find(c=>c.id===x.task))].filter(Boolean).join(dots)
   const language=tag(t('English','简体中文'),md('README',1-l))
+  const receipt=md('field/receipt/README')
+  const leadLinks=[tag(t('实测','Test'),receipt),tag(t('找助手','Agents'),'#agents'),tag(t('周刊','Weekly'),issue),tag(t('更新','News'),updates),tag(t('问答','Q&A'),tips)]
+  const shown=current.news.slice(0,2), other=current.news.slice(2)
+  const newsLine=x=>'- **'+day(x.date)+'**　'+a(x.title[l],updates+'#'+x.id)
   const head=[
-    '<h1 align="center"><img src="assets/cover.webp" width="100%" alt="Awesome Agent · '+book.file[l]+'"></h1>',
-    center([badge('awesome','Awesome','https://awesome.re'),badge('download','Offline HTML',offline),
-      badge('author','Follow crazycodeboy on GitHub',author)].join(' &nbsp; ')),
-    center('<strong>'+t('发现值得用的 AI 智能体','Discover AI agents worth trying')+'</strong>　'+language),
-    center([tag(t('周刊','Weekly'),issue),tag(t('找 Agent','Agents'),'#agents'),tag(t('新功能','News'),updates),tag(t('用法','Tips'),'#tasks'),tag(t('问答','Q&A'),tips)].join(' · ')),
-    a(thumb(current),issue),
+    '<h1 align="center"><img src="assets/banner'+(l?'.en':'')+'.png" width="100%" alt="Awesome Agent · '+book.file[l]+'"></h1>',
+    center([badge('awesome','Awesome','https://awesome.re'),badge('download','Offline HTML',offline),badge('author','Follow crazycodeboy on GitHub',author),language].join(' &nbsp; ')),
+    center(leadLinks.join(' · ')),
+    h('bullseye',t('简报没收到。先别急着重跑。','No briefing in your inbox? Before you retry…')),
+    t('我让 Claude Code 读三次销售表。一次正常，一次故意不放表，最后一次不建收件文件夹。**三次命令都正常结束，只有第一份到了。**','I ran Claude Code three times. First I provided a sales log and an inbox. Then I left out the log. Finally I left out the inbox. **All three commands exited normally. Only the first report arrived.**'),
+    table([t('本机试验','Local run'),t('助手交回什么','Assistant response'),t('收件夹','Inbox')],[
+      [a(t('正常','Control'),'field/receipt/normal.json'),t('末行 51，合计 86','Last 51, total 86'),t('收到，逐字一致','Identical text')],
+      [a(t('缺表','No file'),'field/receipt/missing-file.json'),t('未读到 sales.csv','File unreadable'),t('我让脚本停止投递','Delivery skipped')],
+      [a(t('缺收件夹','No inbox'),'field/receipt/missing-inbox.json'),t('末行 88，合计 123','Last 88, total 123'),t('写入失败','Write failed')]
+    ]),
+    t('我先查任务有没有启动，再看读表记录。我要求它抄出末行。**没抄，先分清是没读到还是回答里省了。末行和总数都对，再查投递记录。**','First check whether the job started. I asked for the last row. **If it’s missing, check whether the read failed or the reply omitted it. If the row and sum match, check delivery.**'),
+    '**'+a(t('看三次运行和原始回答','Three runs with receipts'),receipt)+'**'+dots+a(t('切换三次收件结果','Compare the three receipts'),offline),
+    t('> 这是我在开机状态下做的两个故障试验和一次正常对照。脚本负责计时与本地投递，Claude Code 只读文件。没有给群聊发消息，也没测试关机或厂商的定时服务。','> Two deliberate faults and a control, all on an awake PC. A script handled the timer and local delivery. Claude Code only read files. I didn’t message a group or test shutdown or vendor schedulers.'),
+    anchor('agents'),h('rocket',t('找一个适合明早的助手','Which assistant for tomorrow morning?')),
     current.deck[l],
-    '**'+a(t('第 '+current.number+' 期 · ','#'+current.number+' · ')+lead.cta[l],issue)+'**'+dots+a(lead.tryLink[l],issue+'#dry-run')+dots+a(t('目录','Archive'),md('weekly/README')),
-    h('sparkles',t('本周还有这几件事','Also this week')),
-    current.news.map(x=>'- **'+day(x.date)+'**　'+a(x.title[l],updates+'#'+x.id)).join('\n'),
-    anchor('agents'),h('rocket',t('发现 Agent','Find an agent')),
-    t('**下周要交一份 PPT，我会先试一页。** 还在想讲什么，先用 Kimi 理提纲。图表得留给同事改，先让灵犀做最复杂的那页，导出来改个数字，看图能不能跟着变。','**I’d try one slide before making the whole deck.** For a rough outline, I’d start in Kimi. If a teammate needs to edit the charts, I’d export the hardest slide from WPS Lingxi and see if the chart updates when they change a number.')+' '+a(t('看这两款怎么选','How I’d choose'),tips+'#slides'),
-    t('点产品名，查用法、费用和地区限制。','Open a name for first steps, pricing and regional limits.'),
-    table([t('手头的事','What you have'),t('可以先看','Where to start')],book.discover.map(row=>[row.label[l],row.ids.map(ref).join(dots)])),
-    '**'+a(t('浏览全部 '+agents.length+' 个条目','Browse all '+agents.length+' listings'),catalog)+'**'+dots+a(t('搭建工具与开发参考','Builder resources'),catalog+'#build'),
-    h('bullseye',t('选型答疑和入门','Questions worth asking')),
-    [tip('slides'),tip('research-pick'),tip('three-parts'),tip('memory'),tip('delivered')].map(x=>'- '+x).join('\n'),
-    qLink+t('。说说手头有什么、想交出什么、卡在哪一步。','. Tell me what you have, what you need and where you got stuck.'),
-    ['tasks','group-trip','group-inbox','group-brief','group-course'].map(anchor).join('\n'),h('open_book',t('使用手记','Field notes')),
-    current.diaryTitle[l],
-    current.diaryTeaser[l],
-    a(t('看五份原始回答和测试条件','Five runs and their setup'),test)+dots+a(t('复制同一份模拟材料','Try the fictional notices'),'kits/weekly/paste'+t('','.en')+'.txt'),
-    more(t('展开 8 种日常用法，前 3 项有练习文件','Eight everyday workflows, three with practice files'),table([t('想试的事','Try this'),t('会得到什么','What to expect')],tasks.map(c=>[task(c),c.result[l]]))),
-    '**'+a(t('看所有用法','Browse workflows'),guide)+'**'+dots+take+dots+howTo,
-    anchor('offline'),h('star',t('把这一期带走','Take this issue with you')),
-    '**'+launch+'**'+t('　保存 HTML，浏览器打开就能读本期、筛选助手、复制练习，还能核对周报表格。查原文或使用在线助手时再联网。','　Open the file and select English at the top. Read this issue, filter agents, copy exercises and check the digest CSV offline. External links require internet access.'),
-    a('!['+book.file[l]+'](assets/preview-'+t('zh','en')+'.png)',offline),
-    t('点 Star 收藏这份目录。想收到新版本通知，在 Watch 里选 Custom → Releases。','Star the directory for your next search. Choose Watch → Custom → Releases for release notifications.'),
-    a('@crazycodeboy',author)+dots+a(t('推荐一个 Agent','Suggest an agent'),repo+'/issues/new/choose')+dots+
-      a(t('找 AI 工具','AI tools'),author+'/awesome-ai'+t('','/blob/main/README.en.md'))+dots+a(t('找现成技能','Reusable skills'),author+'/awesome-skill'+t('','/blob/main/README.en.md')),
-    more(t('关于取舍和实测','How I choose and test'),t('我会优先写那些足以改变一次选择、一个设置或一笔订阅的变化。产品资料来自官方说明。关机安排没有做实机验证。动手记录只覆盖两款终端工具和一组中文模拟公告。国际版 Coze 只列出入口，方便跟国内版区分。','I prioritize changes that affect a choice, a setting or a subscription. The scheduling guide uses official documentation. I didn’t run a shutdown test. Hands-on evidence covers two terminal clients and one set of fictional Chinese notices. Coze Global is included only to distinguish the sites.')),
-    book.reviewed+' · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE) · ['+t('图标来源','Credits')+'](assets/icons/NOTICE.md)'
+    '**'+a(t('第 '+current.number+' 期 · ','#'+current.number+' · ')+lead.cta[l],issue)+'**'+dots+a(lead.tryLink[l],issue+'#dry-run')+dots+a(t('周刊目录','Weekly archive'),md('weekly/README')),
+    t('关机条件按官方文档整理。我们没关机实测。','The power requirements come from product documentation. The experiment above used a local inbox.'),
+    more(t('换件事试试 · 15 个入口','Explore 15 listings by task'),table([t('手头的事','Task'),t('先看这几款','Start here')],book.discover.map(row=>[row.label[l],row.ids.map(ref).join(dots)]))),
+    a(t('查费用、地区与限制','Access, costs and regions'),catalog)+dots+a(t('开发参考','Builder resources'),catalog+'#build')+dots+tip('delivered'),
+    h('sparkles',t('本周我会改的两个设置','Two things I’d check this week')),
+    newsLine(shown[0])+'\n'+t('  先改个人版书签，再找回一份旧稿。已部署的服务别跟着改地址。','  Update the personal bookmark and find one old draft. Leave deployed endpoints alone.'),
+    newsLine(shown[1])+'\n'+t('  先看账号地区和连着哪个邮箱。只读公开新闻，我不会接工作邮箱。','  Check region and connected accounts first. I wouldn’t connect work email for public headlines.'),
+    other.length&&more(t('另外两条 · WorkBuddy','Two more WorkBuddy changes'),other.map(newsLine).join('\n')),
+    ['tasks','group-trip','group-inbox','group-brief','group-course'].map(anchor).join('\n'),h('open_book',t('上一次，我把同一份材料喂了两遍','Last time I changed the input method')),
+    current.diaryTitle[l],current.diaryTeaser[l],
+    a(t('五份原始回答','Five outputs'),test)+dots+a(t('模拟材料','Try the inputs'),'kits/weekly/paste'+t('','.en')+'.txt'),
+    more(t('展开 8 个练习，前 3 个附材料','Eight exercises, the first three with practice files'),table([t('想试的事','Exercise'),t('会得到什么','What to expect')],tasks.map(c=>[task(c),c.result[l]]))),
+    a(t('看所有用法','All workflows'),guide)+dots+take+dots+howTo,
+    anchor('offline'),h('star',t('下一期追什么？','What should I try next?')),
+    qLink+t('。写下你看到的最后一条运行记录。记得抹去地址、姓名和账号。','. Share the last status you saw. Remove addresses, names and account details.'),
+    launch+t('',' (select English at the top)')+dots+a(t('每期更新可以用 Watch → Custom → Releases 订阅','Choose Watch → Custom → Releases for new editions'),repo+'/releases'),
+    a('@crazycodeboy',author)+dots+a(t('选 AI 工具','AI tools'),author+'/awesome-ai'+t('','/blob/main/README.en.md'))+dots+a(t('试办公技能','Reusable skills'),author+'/awesome-skill'+t('','/blob/main/README.en.md')),
+    book.reviewed+dots+a(t('投稿','Contribute'),'CONTRIBUTING.md')+dots+a('MIT','LICENSE')+dots+a(t('图标来源','Icon credits'),'assets/icons/NOTICE.md')
   ]
   out(index,head)
   const archive=['# '+t('周刊目录','Weekly archive'),a(t('首页','Home'),'../'+index)+dots+switchTo('README')]
@@ -145,7 +150,7 @@ for(const l of [0,1]) {
     if(sample)write('weekly/'+sample,main.sample[l])
     const packet=['# '+main.title[l],[issueHome,switchTo(entry.number),a(t('周刊目录','Archive'),index),'#'+entry.number,range].join(dots),
       main.intro[l],main.rows&&table(main.rows[0].map(z=>z[l]),main.rows.slice(1).map(row=>row.map(z=>z[l]))),
-      main.evidence[l]+' '+src(main),anchor('dry-run'),'## '+main.practiceTitle[l],
+      main.evidence[l]+' '+src(main),entry.number==='001'&&a(t('本期加测 · 退出正常却没收到简报','Extra test · clean exit, missing report'),'../'+receipt),anchor('dry-run'),'## '+main.practiceTitle[l],
       main.take[l],sample&&a(main.practiceLink[l],sample)+t('　在 GitHub 文件页点 Download raw file，或在离线手册里点“保存样表 CSV”。','　On GitHub choose Download raw file, or use Save sample CSV in the offline guide.'),'> '+main.exercise[l],
       main.practiceNote[l]+(main.related?' '+a(byId(main.related).short[l],'../'+tips+'#'+main.related):''),
       '## '+t('这一周，哪些变化值得你动手？','What’s worth changing this week?')]

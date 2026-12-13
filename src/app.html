@@ -115,7 +115,7 @@ footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;paddin
 @media(max-width:760px){#filter{margin-top:8px}.switch button{font-size:14px}.rule th:first-child,.rule td:first-child{padding-left:7px}.rule td,.rule th{padding:8px 5px}#pick,#filter{font-size:16px}}
 @media(max-width:500px){.news .hero{background:#fff1c8;border-top:5px solid #ffda38}.hero #title{font-size:23px}.hero #kind{font-size:12px}.switch button{font-size:13px}.rule td,.rule th{font-size:14px}.sources{gap:9px}.rule{margin-top:12px}}
 @media print{aside,header,footer,button,#notice,textarea{display:none}main{display:block}.hero{background:none}.hero>*{max-width:none}article{box-shadow:none;border:none}}
-</style></head>
+.plate .actions button[aria-pressed="true"]{background:#0d534d;color:white;border-color:#0d534d}</style></head>
 <body>
 <header><a class="brand" href="https://github.com/crazycodeboy/awesome-agent" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1246d5"/><path d="M5 19 34 7 23 34l-5-11-8 6 3-9z" fill="#ffe265"/><path d="M13 20 31 9 18 23" fill="#112441"/></svg>Awesome Agent</a><div class="row"><span id="edition"></span><button id="lang">English</button></div></header>
 <main>
@@ -337,6 +337,23 @@ function renderTask(c,box,lower){
  custom(c,lower)
 }
 function renderNews(x,box,lower){
+ if(x.id==='power'){
+  const lab=el('div',null,'plate advice')
+  lab.append(el('strong',t('本机试验 · 简报漏在哪一步？','Local test · Why is the brief missing?')))
+  const choices=el('div',null,'row actions')
+  const copy=el('p','')
+  copy.setAttribute('aria-live','polite')
+  const details=[
+   t('表格末行 51，合计 86。收件夹有文件，内容与助手回答逐字相同。','Last row 51, total 86. The inbox copy matches the answer.'),
+   t('回答是“未读到 sales.csv”。脚本没有投递。先检查表放在哪个文件夹。','The assistant could not read sales.csv. The script skipped delivery. Check the source folder.'),
+   t('末行 88，合计 123，数字全对。收件文件夹不存在，写入失败。先查目的地址。','Last row 88, total 123. Correct report, missing destination folder. Check the address.')]
+  const set=i=>{copy.textContent=details[i];Array.from(choices.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+  ;[t('正常','Control'),t('缺表','No file'),t('缺收件夹','No inbox')].forEach((v,i)=>choices.append(button(v,()=>set(i))))
+  lab.append(choices,copy,el('p',t('三次命令都正常退出。后两次故意制造故障。本机脚本负责收件，Claude Code 负责读表，未做关机测试。','All commands exited normally. The last two faults were intentional. Claude Code read the file, a local script handled delivery. No shutdown test.')))
+  lab.append(link(t('三份回执与收件原文','Receipts and inbox copy'),'https://github.com/crazycodeboy/awesome-agent/blob/main/field/receipt/README'+t('','.en')+'.md'))
+  set(2);box.append(lab)
+ }
+
  const label=x.date?x.product+'   /   '+x.kind[lang]+'   ·   '+x.date:x.kind[lang]+'   ·   '+book.reviewed
  $('kind').textContent=label
  box.append(el('p',(x.intro||x.fact)[lang]))
@@ -430,6 +447,7 @@ function draw(){
  const results=entries().filter(x=>{
    if(section==='name')return matchesAgent(book,x,q,$('filter').value)
    const texts=section==='news'?[...x.kind,...x.title,...x.short,...(x.intro||x.fact),...x.take,...(x.timing||[]),...(x.practiceNote||[]),x.rows?.flat(2).join(' '),x.date,...(x.exercise||[]),...x.agents.flatMap(namesFor)]:[x.id,...x.category,...x.job,...x.title,...x.steps,...x.inputs,...x.links.flatMap(namesFor)]
+   if(section==='news' && x.id==='power') texts.push('收件夹 回执 缺表 末行 本机试验 简报 inbox receipt delivery last row sales.csv')
    return texts.join(' ').toLowerCase().includes(q)
  })
  for(const x of results){

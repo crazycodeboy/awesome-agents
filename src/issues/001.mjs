@@ -16,7 +16,7 @@ const regions=['支持地区','Supported regions',urls.regional]
 const issue={
  lines:[['关机后，早上 8 点的简报还会来吗？','WorkBuddy × Claude　四种设置，今晚怎么选 →'],['Laptop off. Will my 8 am brief arrive?','Four setups in WorkBuddy and Claude →']],
  number:'001', start:'2026-12-07', end:'2026-12-13',
- deck:['**表在桌面上，电脑开一整夜也没用。** WorkBuddy 云端任务读不到本机文件。换成本地任务，电脑和客户端都得开着。只查公开网页可以关机，但云端任务没法直接把简报推到企业微信。','**Leaving the laptop on all night won’t help.** A WorkBuddy cloud job can’t read your desktop files. A local job needs both computer and client running. For public pages, the cloud works with the laptop off, but can’t push the result directly to WeCom.'],
+ deck:['**选了 WorkBuddy 云端任务，开着电脑也读不到桌面上的表。** 换成本地任务，电脑和客户端都得开着。只查公开网页可以关机，但云端任务没法直接把简报推到企业微信。','**The WorkBuddy cloud job can’t see the file on your desktop.** Leaving the laptop on won’t help. A local job needs both computer and client running. For public pages, the cloud works with the laptop off, but can’t push the result directly to WeCom.'],
  diaryTitle:['**三份模拟公告，两款助手都找出了三处变化。换成读文件，麻烦来了。**','**Both assistants found all three changes in pasted text. Then I put the notices in a folder.**'],
  diaryTeaser:['Claude Code 交回的表格要删掉首尾两行才能导入。Codex CLI 在这台 Windows 电脑上两次没读到原文。再遇到一堆附件，我会先让助手从每份文件里各摘一句。少读一份，当场就能发现。','Claude Code’s table needed two lines removed before import. Codex CLI failed to read the sources twice on this Windows machine. I’d ask for one quote per file before trusting the draft.'],
  lead:{
