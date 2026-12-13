@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Awesome Agent · crazycodeboy</title>
+<style>
+*{box-sizing:border-box}
+:root{--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--ink:#162a2b;--muted:#526661;--line:#d9e3df;--paper:#f5f7f4;--accent:#184f92;--soft:#e6f0ff;--pop:#89dec6}
+body{margin:0;font:15px/1.62 var(--font);background:var(--paper);color:var(--ink)}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:9px}
+button,select,a{cursor:pointer;touch-action:manipulation}
+button,select{min-height:42px;padding:7px 14px;font-weight:600}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{text-decoration:underline}
+a,button,span,p,b{overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+main,header,footer{width:min(1160px,94%);margin-inline:auto}
+header,footer,.row,.brand,.bar,.actions,.meta{display:flex;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header{height:70px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:10px}
+.logo svg{display:block;width:23px;height:23px}
+#lang{background:transparent;font-size:14px;padding:4px 12px;min-height:36px}
+.live{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.live:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero{position:relative;padding:27px 0 30px;isolation:isolate;overflow:hidden}
+h1{font-size:clamp(30px,3.45vw,46px);line-height:1.26;font-weight:750;letter-spacing:-.04em;max-width:85%}
+.hero p{font-size:16px;color:var(--muted);max-width:77%;margin-top:9px}
+.art{display:flex;position:absolute;right:4%;top:8%;height:85%;width:140px;align-items:center;justify-content:center;z-index:-1}
+.art i{display:block;position:absolute;width:76px;height:88px;border-radius:14px;transform:rotate(-17deg) translate(-28px,0);background:var(--accent)}
+.art i:nth-child(2){transform:rotate(3deg);background:var(--pop)}
+.art i:last-child{transform:rotate(20deg) translate(28px,0);background:var(--soft);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center}
+.art svg{width:48px;height:48px}
+.grid{display:grid;grid-template-columns:minmax(252px,29%) minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:12px}
+#search{padding:11px 14px;width:100%;min-width:0;background:white;font-size:15px}
+#list{margin-top:12px;display:grid;gap:3px;max-height:calc(100vh - 100px);overflow:auto;padding:4px}
+#list button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font-size:15px;line-height:1.45;padding:13px 12px;font-weight:520;background:transparent;border-color:transparent}
+#list .idx,.label,.caps,small{font-variant-numeric:tabular-nums}
+#list .idx{color:var(--muted);font:13px ui-monospace,Consolas,monospace}
+#list button[aria-pressed=true]{background:var(--accent);color:white;font-weight:650}
+#list button[aria-pressed=true] .idx{color:white}
+#list button[aria-pressed=false]:hover{background:white;border-color:var(--line)}
+#pick{display:none;max-width:100%}
+article{background:white;border-radius:18px;border:1px solid var(--line);padding:clamp(18px,2.5vw,34px);box-shadow:0 8px 26px #2a443709}
+.label,.caps{font-size:13px;font-weight:650;letter-spacing:.025em;color:var(--accent)}
+.label{background:var(--soft);padding:3px 10px;border-radius:6px}
+.meta{gap:10px}
+#idx{color:var(--muted);font-size:13px}
+h2{font-size:clamp(22px,2.4vw,31px);line-height:1.3;letter-spacing:-.025em;margin:12px 0 18px}
+.sources{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.resource{border:1px solid var(--line);padding:13px 16px;border-radius:10px;display:block;text-decoration:none}
+.resource:last-child:nth-child(odd){grid-column:1/-1}
+.resource:hover{border-color:var(--accent);text-decoration:none;background:var(--soft)}
+.resource b{display:block;font-size:16px;line-height:1.4}
+.resource span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.split{margin:24px 0 12px}
+#model{font-size:16px;line-height:1.72;margin:10px 0 0;white-space:pre-line}
+#scope{width:100%;white-space:normal;margin:4px 0 8px;font-size:15px}
+#stage{margin:17px 0 0;border-radius:12px;background:var(--soft);padding:16px 18px}
+#stage p{font-size:15px;margin:5px 0 12px}
+#stage p:last-child{margin-bottom:0}
+#sample{font-size:14px;min-height:36px;background:transparent;color:var(--accent);border:0;text-decoration:underline;padding:4px}
+textarea{resize:vertical;display:block;width:100%;min-height:84px;margin:10px 0;padding:13px;font-size:16px}
+.actions{flex-wrap:wrap;gap:10px;margin-top:14px}
+.primary{border:1px solid var(--accent);color:white;background:var(--accent)}
+.primary:hover{filter:brightness(.91)}
+#notice,#privacy{font-size:13px;margin-top:10px;color:var(--muted)}
+#notice{font-weight:650;color:var(--accent)}
+#notice:empty{display:none}
+#fallback{min-height:140px}
+footer{border-top:1px solid var(--line);padding:19px 0 30px;margin-top:30px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:780px){
+header,main,footer{width:92%}.hero{padding:20px 0}.hero p,h1{max-width:100%}.art{display:none}.hero p{font-size:15px}
+.grid{display:block}aside{position:static;display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px;min-width:0}#list{display:none}#pick{display:block;width:100%;min-width:0}#search,#pick{font-size:16px}
+article{padding:20px}header{height:60px}.brand{font-size:18px;gap:8px}.live{display:none}#scope{font-size:16px}
+}
+@media(max-width:520px){
+.sources{grid-template-columns:1fr}.hero h1{font-size:26px}.actions button{flex:auto}article{padding:16px}.resource{padding:10px 12px}.bar{gap:8px}#stage{padding:13px}.brand{font-size:17px}.logo{width:28px;height:28px}.row{gap:6px}h2{margin-bottom:14px}
+}
+@media print{aside,.actions,#lang,.art,#sample,.live{display:none}.grid{display:block}article{border:0;box-shadow:none;padding:0}#stage{break-inside:avoid}#privacy{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/crazycodeboy/awesome-agent" target="_blank" rel="noopener noreferrer"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M7.5 5H16a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8M11 2l3 3-3 3"/></svg></span>Awesome Agent</a>
+  <div class="row"><span class="live" id="offline"></span><button id="lang">English</button></div>
+</header>
+<main>
+  <section class="hero"><h1 id="heading"></h1><p id="intro"></p><div class="art" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M7.5 5H16a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8M11 2l3 3-3 3"/></svg></i></div></section>
+  <div class="grid">
+    <aside><input id="search" type="search" autocomplete="off"><select id="pick"></select><nav id="list"></nav></aside>
+    <article id="detail">
+      <div class="meta"><span id="cat" class="label"></span><small id="idx"></small></div>
+      <h2 id="title"></h2>
+      <div id="before"></div>
+      <select id="scope"></select>
+      <div class="bar split"><h3 id="label" class="caps"></h3><button id="sample"></button></div>
+      <p id="model"></p>
+      <textarea id="input" autocomplete="off" spellcheck="false"></textarea>
+      <div class="actions"><button id="copy" class="primary"></button><button id="reset"></button></div>
+      <p role="status" id="notice"></p><textarea id="fallback" readonly hidden aria-label="Copy / 复制"></textarea>
+      <p id="privacy"></p>
+      <section id="stage"><h3 id="eg" class="caps"></h3><p id="example"></p>
+        <h3 id="checklabel" class="caps"></h3><p id="check"></p>
+        <h3 id="badlabel" class="caps"></h3><p id="bad"></p>
+      </section>
+      <div id="after"></div>
+    </article>
+    <article id="empty" role="status" hidden></article>
+  </div>
+</main>
+<footer><span id="stamp"></span><a href="https://github.com/crazycodeboy/awesome-agent" target="_blank" rel="noopener noreferrer">Awesome Agent ↗</a><a href="https://github.com/crazycodeboy" target="_blank" rel="noopener noreferrer">GitHub · @crazycodeboy ↗</a></footer>
+<noscript>Please enable JavaScript or read the GitHub guide. 也可以在 GitHub 直接阅读手册。</noscript>
+<script>
+'use strict'
+const book = @@BOOK@@
+@@FORMAT@@
+
+const $ = id => document.getElementById(id)
+const el = (tag, text) => {
+  const node = document.createElement(tag)
+  node.textContent = text
+  return node
+}
+const cards = book.cards
+let lang = location.hash === '#en' ? 1 : 0
+let active = cards[0]
+const tr = (zh, en) => lang ? en : zh
+const drafts = new Map()
+const pad = num => String(num).padStart(2, '0')
+const number = c => pad(cards.indexOf(c) + 1)
+function links(c) {
+  const group = el('div','')
+  group.className='sources'
+  for (const id of c.links) {
+    const r = book.resources.find(r => r.id === id)
+    const a = el('a','')
+    a.className = 'resource'
+    a.href = r.url
+    a.target = '_blank'
+    a.rel = 'noopener noreferrer'
+    a.append(el('b',r.name + ' ↗'),el('span',r.use[lang]))
+    group.append(a)
+  }
+  return group
+}
+function clearNotice() {
+  $('notice').textContent = ''
+  $('fallback').hidden = true
+  $('fallback').value = ''
+}
+function show(c) {
+  active = c
+  clearNotice()
+  for (const b of $('list').children) b.setAttribute('aria-pressed',String(b.dataset.id === c.id))
+  $('pick').value = c.id
+  $('cat').textContent = c.category[lang]
+  $('title').textContent = c.title[lang]
+  $('idx').textContent = number(c) + ' / ' + pad(cards.length)
+  $('input').value = drafts.get(c.id) || ''
+  $('example').textContent = c.example[lang]
+  $('check').textContent = c.check[lang]
+  $('bad').textContent = c.mistake[lang]
+  const dest = book.key === 'ai' ? $('before') : $('after')
+  dest.replaceChildren()
+  if (book.key !== 'ai') {
+    const heading = el('h3', book.key === 'skill' ? tr('可继续参考的外部技能','Related external skills') : tr('可选的工具和平台','Tools and platforms to explore'))
+    heading.className = 'caps split'
+    dest.append(heading)
+  }
+  dest.append(links(c))
+  if ($('scope')) $('scope').selectedIndex = 0
+  update()
+}
+function update() {
+  $('model').textContent = makeText(active,lang,$('scope')?.selectedIndex || 0)
+  clearNotice()
+}
+function draw() {
+  const q = $('search').value.toLowerCase().trim()
+  const matches = cards.filter(c => {
+    const related = c.links.map(id=>book.resources.find(r=>r.id===id).name)
+    return [c.id,...c.title,...c.category,...c.instruction,...c.example,...related].join(' ').toLowerCase().includes(q)
+  })
+  $('list').replaceChildren()
+  $('pick').replaceChildren()
+  $('detail').hidden = !matches.length
+  $('empty').hidden = !!matches.length
+  $('pick').hidden = !matches.length
+  for (const c of matches) {
+    const b = el('button','')
+    const idx = el('span',number(c))
+    idx.className = 'idx'
+    b.append(idx,el('span',c.title[lang]))
+    b.dataset.id = c.id
+    b.onclick = () => show(c)
+    $('list').append(b)
+    const opt = el('option',number(c) + '   ' + c.title[lang])
+    opt.value = c.id
+    $('pick').append(opt)
+  }
+  if (matches.length) show(matches.includes(active) ? active : matches[0])
+}
+function render() {
+  document.documentElement.lang = tr('zh-CN','en')
+  $('lang').textContent = tr('English','简体中文')
+  $('heading').textContent = book.headline[lang]
+  $('intro').textContent = book.intro[lang]
+  $('offline').textContent = tr('本地运行','Works offline')
+  $('search').placeholder = tr('搜索任务或工具…','Find a task or tool…')
+  $('search').setAttribute('aria-label',$('search').placeholder)
+  $('pick').setAttribute('aria-label',tr('选一个任务','Select a task'))
+  $('list').setAttribute('aria-label',tr('任务','Tasks'))
+  $('empty').textContent = tr('没有匹配项，试试更短的关键词。','No matches. Try a shorter keyword.')
+  $('sample').textContent = tr('填入例子','Use example')
+  $('label').textContent = book.output[lang]
+  $('copy').textContent = book.button[lang]
+  $('input').placeholder = tr('在此补充已脱敏的材料，复制时会一起带上。也可留空。','Optional. Add anonymized material to include when copying.')
+  $('input').setAttribute('aria-label',$('input').placeholder)
+  $('reset').textContent = tr('清空输入','Clear input')
+  $('privacy').textContent = tr('本页只组合文字，不调用模型、不上传输入。不主动保存草稿。点击外部链接会联网。','This page assembles text locally. No model calls, uploads or saved drafts. External links go online.')
+  $('eg').textContent = tr('用这个例子试一试','Sample input')
+  $('checklabel').textContent = tr('核对结果','What to look for')
+  $('badlabel').textContent = tr('常见错误','Watch out for')
+  $('stamp').textContent = tr('资料核对日期 ','Sources checked ') + book.reviewed
+  if ($('save')) $('save').textContent = tr('下载 SKILL.md','Save SKILL.md')
+  if ($('scope')) {
+    $('scope').setAttribute('aria-label',tr('资料范围','Source boundary'))
+    $('scope').replaceChildren(...[
+      tr('只看粘贴的内容','Pasted text only'),
+      tr('只读指定的文件副本','Named file copies only'),
+      tr('仅查阅指定公开网址','Specified public URLs only')
+    ].map(s=>el('option',s)))
+  }
+  draw()
+}
+$('lang').onclick = () => {
+  const sampleUsed = $('input').value === active.example[lang]
+  lang = 1-lang
+  if (sampleUsed) drafts.set(active.id,active.example[lang])
+  render()
+}
+$('search').oninput = draw
+$('pick').onchange = e=>show(cards.find(c=>c.id===e.target.value))
+$('input').oninput = () => {
+  drafts.set(active.id,$('input').value)
+  clearNotice()
+}
+$('sample').onclick = () => {
+  if ($('input').value.trim() && $('input').value !== active.example[lang] &&
+    !confirm(tr('用示例替换当前输入？','Replace this input with the example?'))) return
+  $('input').value = active.example[lang]
+  $('input').oninput()
+}
+$('reset').onclick = () => {
+  $('input').value = ''
+  $('input').oninput()
+}
+if ($('scope')) $('scope').onchange = update
+$('copy').onclick = async () => {
+  clearNotice()
+  const material = $('input').value.trim()
+  const s = $('model').textContent + (material ? '\n\n' + tr('材料','Material') + '\n' + material : '')
+  try {
+    await navigator.clipboard.writeText(s)
+    $('notice').textContent = tr('已复制。粘贴到你选择的助手里即可。','Copied. Paste it into your chosen assistant.')
+  } catch {
+    $('fallback').value = s
+    $('fallback').hidden = false
+    $('fallback').select()
+    $('notice').textContent = tr('浏览器限制了自动复制。请复制下方已选文字。','Clipboard unavailable. Copy the selected text below.')
+  }
+}
+
+render()
+</script>
+</body>
+</html>
